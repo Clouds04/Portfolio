@@ -5,7 +5,7 @@ const SITE = {
   email: 'dickodaouda2004@gmail.com',            // ex. 'prenom.nom@mail.com'
   linkedin: 'https://www.linkedin.com/in/daouda-mahama-dicko-',         // ex. 'https://www.linkedin.com/in/...'
   github: '',           // ex. 'https://github.com/...'
-  cv: 'assets/docs/CV_Dicko_Daouda_Mahama.pdf',
+  cv: 'assets/docs/CV%20Dicko%20Daouda%20Alternance.pdf',
 };
 
 const PAGES = [
