@@ -20,8 +20,9 @@
   <header class="reveal">
     <p class="eyebrow">Ateliers professionnels</p>
     <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mt-2">Mes projets</h1>
-    <p class="mt-4 max-w-3xl text-slate-600">Quatre projets réalisés en formation. Chaque fiche présente l'objectif, l'architecture, les étapes clés, des illustrations et la documentation à télécharger.</p>
+    <p class="mt-4 max-w-3xl text-slate-600">Cinq projets réalisés en formation et en stage. Chaque fiche présente l'objectif, l'architecture, les étapes clés, des illustrations et la documentation à télécharger.</p>
     <div class="mt-5 flex flex-wrap gap-2 text-sm">
+      <a class="chip hover:bg-blue-100" href="#valdys">Stage 2 · Valdys</a>
       <a class="chip hover:bg-blue-100" href="#ad">A1 · Active Directory</a>
       <a class="chip hover:bg-blue-100" href="#glpi">A2 · GLPI</a>
       <a class="chip hover:bg-blue-100" href="#cyber">A3 · Cybersécurité</a>
@@ -29,6 +30,34 @@
     </div>
   </header>
 
+  <!-- Stage 2 : Valdys -->
+  <section id="valdys" data-title="Stage 2 · Valdys" class="reveal">
+    <div class="flex items-center gap-3"><span class="chip">Stage 2</span><span class="chip chip-warn">Windows Server · Debian</span></div>
+    <h2 class="h2 mt-3">Projet Valdys — Infrastructure sécurisée d'une société d'infogérance</h2>
+    <div class="grid lg:grid-cols-2 gap-8 mt-6">
+      <div class="space-y-4">
+        <p>Mission de stage : construire en environnement virtuel (VMware) l'infrastructure interne de Valdys Technologies, société fictive d'infogérance pour PME, avant tout déploiement réel. Six machines virtuelles réparties sur deux réseaux (192.168.10.0/24 et 192.168.20.0/24), domaine <code>valdys.lan</code>.</p>
+        <div class="card"><h3 class="font-bold text-slate-900">Étapes réalisées</h3>
+          <ol class="mt-3 text-sm list-decimal pl-5 space-y-1">
+            <li>Serveur de routage et NAT (rôle Accès à distance) reliant les deux réseaux à Internet.</li>
+            <li>DNS : zones directe et inverses, enregistrements A et CNAME, redirecteurs, zones secondaires.</li>
+            <li>DHCP : étendue, options, agent de relais sur le routeur et basculement entre deux serveurs.</li>
+            <li>Active Directory : forêt, UO par service, groupes (méthode AGDLP), second contrôleur de domaine.</li>
+            <li>Partages et permissions NTFS, puis script PowerShell de création de 8 comptes depuis un CSV.</li>
+            <li>Cinq GPO : lecteurs réseau, blocage du Store, déploiement de 7-Zip, blocage USB, sécurité des comptes.</li>
+            <li>Postes Windows et Debian joints au domaine (realmd, sssd).</li>
+            <li>GLPI sur Debian : LDAP, agents d'inventaire, tickets, SLA et base de connaissances.</li>
+            <li>Test de panne : arrêt du contrôleur principal, le DNS, le DHCP et l'authentification continuent.</li>
+          </ol></div>
+        <div class="flex flex-wrap gap-2"><span class="chip">Routage / NAT</span><span class="chip">AD DS</span><span class="chip">DNS</span><span class="chip">DHCP</span><span class="chip">GPO</span><span class="chip">PowerShell</span><span class="chip">GLPI</span><span class="chip">Debian 12</span></div>
+        <p class="text-xs text-slate-500">Limites relevées : les partages restent sur un seul serveur (piste : DFS) et la liaison LDAP en port 389 n'est pas chiffrée (à remplacer par LDAPS en production).</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <img data-ph src="assets/img/valdys-1.png" alt="Schéma réseau du projet Valdys" class="rounded-lg border border-blue-100 w-full">
+        <img data-ph src="assets/img/valdys-2.png" alt="Capture : console Routage et accès distant" class="rounded-lg border border-blue-100 w-full">
+      </div>
+    </div>
+  </section>
   <!-- A1 -->
   <section id="ad" data-title="A1 · Active Directory" class="reveal">
     <div class="flex items-center gap-3"><span class="chip">Atelier A1</span><span class="chip chip-warn">Windows Server</span></div>
