@@ -821,6 +821,7 @@
         <div class="mt-4 flex flex-wrap gap-3 text-sm">
           <a href="https://www.cisco.com/c/fr_fr/training-events/training-certifications/certifications/associate/ccna.html" target="_blank" rel="noopener" class="text-blue-600 hover:underline">Page officielle ↗</a>
         </div>
+        <button class="btn btn-primary mt-4" data-open="m-att-ccna">👁 Voir l'attestation</button>
       </article>
 
       <article class="card" id="ndg">
@@ -830,6 +831,7 @@
         <div class="mt-4 flex flex-wrap gap-3 text-sm">
           <a href="https://www.netacad.com" target="_blank" rel="noopener" class="text-blue-600 hover:underline">Netacad ↗</a>
         </div>
+        <button class="btn btn-primary mt-4" data-open="m-att-ndg">👁 Voir l'attestation</button>
       </article>
     </div>
   </section>
@@ -854,6 +856,7 @@
           <a href="https://atelier-rgpd.cnil.fr/?redirect=0" target="_blank" rel="noopener" class="text-blue-600 hover:underline">Atelier RGPD ↗</a>
           <a href="#veille" class="text-blue-600 hover:underline">Ma veille juridique →</a>
         </div>
+        <button class="btn btn-primary mt-4" data-open="m-att-cnil">👁 Voir l'attestation</button>
       </article>
 
       <article class="card" id="anssi">
@@ -863,6 +866,7 @@
         <div class="mt-4 flex flex-wrap gap-3 text-sm">
           <a href="https://secnumacademie.gouv.fr" target="_blank" rel="noopener" class="text-blue-600 hover:underline">SecNumacadémie ↗</a>
         </div>
+        <button class="btn btn-primary mt-4" data-open="m-att-anssi">👁 Voir l'attestation</button>
       </article>
     </div>
   </section>
@@ -870,17 +874,20 @@
   <section id="cloud" data-title="Cloud &amp; autres" class="reveal">
     <h2 class="h2">Cloud et autres badges</h2>
     <div class="grid md:grid-cols-3 gap-6 mt-6 text-sm">
-      <article class="card">
+      <article class="card" id="azure">
         <h3 class="font-bold text-slate-900">Microsoft Azure</h3>
         <p class="mt-3">Fondamentaux du cloud Microsoft (AZ-900) : concepts du cloud, services Azure, sécurité, conformité et tarification. Lien avec le BTS : virtualisation, services en ligne et résilience (thème de ma veille).</p><span class="chip chip-warn mt-3">En cours</span>
+        <button class="btn btn-primary mt-4" data-open="m-att-azure">👁 Voir l'attestation</button>
       </article>
-      <article class="card">
+      <article class="card" id="aws-cert">
         <h3 class="font-bold text-slate-900">AWS</h3>
         <p class="mt-3">Cloud Practitioner : notions du cloud AWS, services principaux, sécurité, facturation. Lien avec le BTS : disponibilité des services (panne AWS suivie dans ma veille).</p><span class="chip chip-warn mt-3">En cours</span>
+        <button class="btn btn-primary mt-4" data-open="m-att-aws">👁 Voir l'attestation</button>
       </article>
-      <article class="card">
+      <article class="card" id="autres">
         <h3 class="font-bold text-slate-900">Autres badges</h3>
         <p class="mt-3">Badges de plateformes d'apprentissage (Microsoft Learn, TryHackMe…) pour compléter la formation en réseau, système et cybersécurité.</p><span class="chip chip-warn mt-3">En cours</span>
+        <button class="btn btn-primary mt-4" data-open="m-att-autres">👁 Voir l'attestation</button>
       </article>
     </div>
   </section>
@@ -1143,6 +1150,83 @@ interface g0/1
  </div>
 </div>
 
+
+<div class="overlay" id="m-att-ccna" role="dialog" aria-modal="true" aria-label="Attestation Cisco CCNA">
+ <div class="sheet">
+  <div class="sheet-bar"><button class="btn btn-ghost !py-1 !px-3 text-sm" data-close>← Retour aux certifications</button><button class="btn btn-ghost !py-1 !px-3 text-sm" data-close>✕ Fermer</button></div>
+  <div class="sheet-body">
+    <p class="eyebrow">Attestation</p>
+    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mt-2">Cisco CCNA</h2>
+    <div class="att-viewer mt-4" data-att="assets/docs/attestations/Attestation-CCNA"></div>
+  </div>
+ </div>
+</div>
+
+<div class="overlay" id="m-att-ndg" role="dialog" aria-modal="true" aria-label="Attestation NDG Linux Essentials">
+ <div class="sheet">
+  <div class="sheet-bar"><button class="btn btn-ghost !py-1 !px-3 text-sm" data-close>← Retour aux certifications</button><button class="btn btn-ghost !py-1 !px-3 text-sm" data-close>✕ Fermer</button></div>
+  <div class="sheet-body">
+    <p class="eyebrow">Attestation</p>
+    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mt-2">NDG Linux Essentials</h2>
+    <div class="att-viewer mt-4" data-att="assets/docs/attestations/Attestation-NDG-Linux"></div>
+  </div>
+ </div>
+</div>
+
+<div class="overlay" id="m-att-cnil" role="dialog" aria-modal="true" aria-label="Attestation Atelier RGPD — CNIL">
+ <div class="sheet">
+  <div class="sheet-bar"><button class="btn btn-ghost !py-1 !px-3 text-sm" data-close>← Retour aux certifications</button><button class="btn btn-ghost !py-1 !px-3 text-sm" data-close>✕ Fermer</button></div>
+  <div class="sheet-body">
+    <p class="eyebrow">Attestation</p>
+    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mt-2">Atelier RGPD — CNIL</h2>
+    <div class="att-viewer mt-4" data-att="assets/docs/attestations/Attestation-CNIL"></div>
+  </div>
+ </div>
+</div>
+
+<div class="overlay" id="m-att-anssi" role="dialog" aria-modal="true" aria-label="Attestation SecNumacadémie — ANSSI">
+ <div class="sheet">
+  <div class="sheet-bar"><button class="btn btn-ghost !py-1 !px-3 text-sm" data-close>← Retour aux certifications</button><button class="btn btn-ghost !py-1 !px-3 text-sm" data-close>✕ Fermer</button></div>
+  <div class="sheet-body">
+    <p class="eyebrow">Attestation</p>
+    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mt-2">SecNumacadémie — ANSSI</h2>
+    <div class="att-viewer mt-4" data-att="assets/docs/attestations/Attestation-SecNumacademie"></div>
+  </div>
+ </div>
+</div>
+
+<div class="overlay" id="m-att-azure" role="dialog" aria-modal="true" aria-label="Attestation Microsoft Azure">
+ <div class="sheet">
+  <div class="sheet-bar"><button class="btn btn-ghost !py-1 !px-3 text-sm" data-close>← Retour aux certifications</button><button class="btn btn-ghost !py-1 !px-3 text-sm" data-close>✕ Fermer</button></div>
+  <div class="sheet-body">
+    <p class="eyebrow">Attestation</p>
+    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mt-2">Microsoft Azure</h2>
+    <div class="att-viewer mt-4" data-att="assets/docs/attestations/Attestation-Azure"></div>
+  </div>
+ </div>
+</div>
+
+<div class="overlay" id="m-att-aws" role="dialog" aria-modal="true" aria-label="Attestation AWS">
+ <div class="sheet">
+  <div class="sheet-bar"><button class="btn btn-ghost !py-1 !px-3 text-sm" data-close>← Retour aux certifications</button><button class="btn btn-ghost !py-1 !px-3 text-sm" data-close>✕ Fermer</button></div>
+  <div class="sheet-body">
+    <p class="eyebrow">Attestation</p>
+    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mt-2">AWS</h2>
+    <div class="att-viewer mt-4" data-att="assets/docs/attestations/Attestation-AWS"></div>
+  </div>
+ </div>
+</div>
+
+<div class="overlay" id="m-att-autres" role="dialog" aria-modal="true" aria-label="Attestation Autres badges">
+ <div class="sheet">
+  <div class="sheet-bar"><button class="btn btn-ghost !py-1 !px-3 text-sm" data-close>← Retour aux certifications</button><button class="btn btn-ghost !py-1 !px-3 text-sm" data-close>✕ Fermer</button></div>
+  <div class="sheet-body">
+    <p class="eyebrow">Attestation</p>
+    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mt-2">Autres badges</h2>
+    <div class="att-viewer mt-4" data-att="assets/docs/attestations/Attestation-Autres-badges"></div>
+  </div>
+ </div>
+</div>
 <div id="lightbox" aria-hidden="true"><img alt=""></div>
 <div id="site-footer"></div>
 <script src="assets/site.js"></script>
@@ -1160,7 +1244,18 @@ interface g0/1
 
 (function(){
   var body=document.body;
-  function open(id){var o=document.getElementById(id);if(!o)return;o.classList.add('open');body.classList.add('modal-open');o.scrollTop=0;history.replaceState(null,'','#'+id)}
+  function loadAtt(o){
+    var v=o.querySelector('.att-viewer');if(!v||v.dataset.done)return;v.dataset.done='1';
+    var base=v.getAttribute('data-att'),exts=['pdf','png','jpg','jpeg','webp'];
+    function none(){v.innerHTML='<div class="ph h-48"><span>📄 Attestation bientôt disponible<br><span class="text-xs text-slate-500">Elle s\'affichera ici dès qu\'elle sera ajoutée.<br>Fichier attendu : <code>'+base+'.pdf</code> (ou .png / .jpg)</span></span></div>'}
+    function show(ext){var u=base+'.'+ext;
+      v.innerHTML=ext==='pdf'
+        ?'<iframe src="'+u+'#toolbar=0&navpanes=0&view=FitH" title="Attestation" class="w-full aspect-[3/4] rounded-xl border border-blue-100 bg-white"></iframe><p class="mt-3"><a class="text-blue-600 hover:underline" href="'+u+'" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet ↗</a> · <a class="text-blue-600 hover:underline" href="'+u+'" download>⬇ Télécharger</a></p>'
+        :'<img src="'+u+'" alt="Attestation" class="w-full rounded-xl border border-blue-100"><p class="mt-3"><a class="text-blue-600 hover:underline" href="'+u+'" download>⬇ Télécharger</a></p>'}
+    (function next(i){if(i>=exts.length)return none();
+      fetch(base+'.'+exts[i],{method:'HEAD'}).then(function(r){if(r.ok)show(exts[i]);else next(i+1)}).catch(function(){next(i+1)})})(0);
+  }
+  function open(id){var o=document.getElementById(id);if(!o)return;o.classList.add('open');body.classList.add('modal-open');o.scrollTop=0;loadAtt(o);history.replaceState(null,'','#'+id)}
   function closeAll(){document.querySelectorAll('.overlay.open').forEach(function(o){o.classList.remove('open')});body.classList.remove('modal-open');history.replaceState(null,'',location.pathname)}
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-open]');if(b){open(b.getAttribute('data-open'));return}
