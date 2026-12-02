@@ -10,7 +10,7 @@ const SITE = {
 
 // Sections du portfolio (page unique à défilement) : [ancre, libellé, sections regroupées]
 const NAV = [
-  ['home', 'Accueil', ['home', 'explorer']],
+  ['home', 'Accueil', ['home']],
   ['candidat', 'Profil', ['candidat', 'bts', 'cv', 'ecole']],
   ['stages', 'Stages', ['stages', 'entreprises']],
   ['competences', 'Compétences', ['competences']],
