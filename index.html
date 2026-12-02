@@ -102,35 +102,107 @@
       <p class="mt-5 text-sm">Les épreuves professionnelles s'appuient sur ce portfolio : <a class="text-blue-600 hover:underline" href="e5.html">E5 — Production et fourniture de services</a> et <a class="text-blue-600 hover:underline" href="e6.html">E6 — Administration des systèmes et des réseaux (situations professionnelles)</a>.</p>
     </section>
 
-    <!-- 3. RÔLE EN ENTREPRISE -->
-    <section id="stages" data-title="Rôle en entreprise" class="reveal">
-      <p class="eyebrow">Expérience</p>
-      <h2 class="h2 mt-2">Mon rôle en stage</h2>
-      <div class="mt-8 grid md:grid-cols-2 gap-6 items-start stagger">
-        <article class="card">
-          <span class="chip">Stage 1 · du 29/06/2026 au 31/07/2026</span>
-          <h3 class="mt-3 text-lg font-bold text-slate-900">Technicien support informatique — SimpData Consulting</h3>
-          <p class="text-sm text-slate-500">Saint-Ouen-l'Aumône</p>
-          <ul class="mt-4 space-y-2 text-sm list-disc pl-5">
-            <li>Installation de Windows Server 2022 sur une machine virtuelle.</li>
-            <li>Routage et configuration réseau du serveur.</li>
-            <li>Installation et configuration des services DHCP et DNS.</li>
-            <li>Intervention pour optimiser le PC d'un agent client de la banque BMS.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <span class="chip">Stage 2 · du 02/11/2026 au 04/12/2026</span>
-          <h3 class="mt-3 text-lg font-bold text-slate-900">Technicien support informatique — CFA ITIS</h3>
-          <p class="text-sm text-slate-500">Évry-Courcouronnes (91)</p>
-          <ul class="mt-4 space-y-2 text-sm list-disc pl-5">
-            <li>Mise en place d'un routeur Windows Server 2022 (routage et NAT) reliant deux réseaux et Internet.</li>
-            <li>Configuration de DNS (zones directe et inverse, secondaire) et de DHCP avec basculement et relais.</li>
-            <li>Déploiement d'Active Directory avec second contrôleur de domaine, UO, groupes, GPO et script PowerShell de création de comptes.</li>
-            <li>Installation de GLPI sur Debian (LDAP, agents d'inventaire, tickets) et jonction de postes Windows et Debian au domaine.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
+    <!-- ===== MISSIONS DE STAGE ===== -->
+      <section id="stages" data-title="Missions de stage" class="reveal">
+        <p class="eyebrow">Expériences professionnelles</p>
+        <h2 class="h2 mt-2">Missions en stage</h2>
+        <p class="mt-3 max-w-3xl text-slate-600">Les missions courantes confiées en entreprise, résumées par domaine. Les projets menés pendant les stages sont détaillés dans la page <a class="text-blue-600 hover:underline" href="projets.html">Projets</a>.</p>
+    
+        <div class="mt-8 grid md:grid-cols-2 gap-6 items-stretch stagger">
+    
+          <article class="card pcard">
+            <div>
+              <div class="flex justify-between items-center gap-2"><span class="chip">Stage 1 · SimpData Consulting</span><span class="text-xs text-slate-500">29/06 au 31/07/2026</span></div>
+              <h3 class="mt-3 text-xl font-bold text-slate-900">Technicien infrastructure</h3>
+              <p class="text-sm text-slate-500">Saint-Ouen-l'Aumône (95) · tuteur : <span class="todo">[Sacko Simpara, Dirigeant]</span></p>
+              <ul class="k mt-4 space-y-2 text-sm">
+                <li><strong>Serveurs :</strong> installation de Windows Server 2022 sur machine virtuelle et configuration réseau du serveur (routage).</li>
+                <li><strong>Services réseau :</strong> installation et configuration des services DHCP et DNS.</li>
+                <li><strong>Support :</strong> intervention pour optimiser le poste d'un agent client du secteur bancaire.</li>
+              </ul>
+            </div>
+            <div class="mt-5">
+              <p class="text-xs text-slate-500"><strong class="text-blue-700">Blocs BTS :</strong> C1 Patrimoine · C2 Incidents · C5 Service IT</p>
+              <div class="mt-3 flex flex-wrap gap-2"><span class="chip">Windows Server 2022</span><span class="chip">DHCP</span><span class="chip">DNS</span><span class="chip">Virtualisation</span><span class="chip">Support N1</span></div>
+              <a href="e5.html#synthese" class="btn btn-ghost w-full justify-center mt-4">→ Voir dans le tableau de synthèse E5</a>
+            </div>
+          </article>
+    
+          <article class="card pcard">
+            <div>
+              <div class="flex justify-between items-center gap-2"><span class="chip">Stage 2 · CFA ITIS</span><span class="text-xs text-slate-500">02/11 au 04/12/2026</span></div>
+              <h3 class="mt-3 text-xl font-bold text-slate-900">Technicien support informatique</h3>
+              <p class="text-sm text-slate-500">Évry-Courcouronnes (91) · tutrice : <span class="todo">[Audrey Juillion, Directrice]</span></p>
+              <ul class="k mt-4 space-y-2 text-sm">
+                <li><strong>Support utilisateurs :</strong> prise en charge des incidents et demandes, suivi des tickets jusqu'à la clôture.</li>
+                <li><strong>Administration :</strong> gestion des comptes et des groupes dans l'annuaire, application des stratégies de groupe.</li>
+                <li><strong>Parc informatique :</strong> installation et configuration de postes, inventaire et maintenance du parc.</li>
+                <li><strong>Documentation :</strong> rédaction de procédures et de captures de configuration.</li>
+              </ul>
+            </div>
+            <div class="mt-5">
+              <p class="text-xs text-slate-500"><strong class="text-blue-700">Blocs BTS :</strong> C1 Patrimoine · C2 Incidents · C5 Service IT</p>
+              <div class="mt-3 flex flex-wrap gap-2"><span class="chip">Active Directory</span><span class="chip">GPO</span><span class="chip">GLPI</span><span class="chip">Support N1</span><span class="chip">Documentation</span></div>
+              <a href="projets.html#valdys" class="btn btn-primary w-full justify-center mt-4">→ Projet réalisé en stage : Infrastructure Valdys</a>
+            </div>
+          </article>
+        </div>
+        <p class="mt-4 text-xs text-amber-700 todo inline-block">✏️ Missions du stage 2 à confirmer (support, administration, documentation).</p>
+      </section>
+    
+      <!-- ===== COMPÉTENCES ===== -->
+      <section id="competences" data-title="Compétences" class="reveal">
+        <p class="eyebrow">Stack technique</p>
+        <h2 class="h2 mt-2">Compétences opérationnelles</h2>
+        <p class="mt-3 max-w-3xl text-slate-600">Les outils et technologies que j'ai utilisés en formation et en stage, regroupés par domaine. Chaque domaine renvoie au projet où je les ai mis en œuvre.</p>
+    
+        <div class="mt-8 grid md:grid-cols-3 gap-6 items-stretch stagger">
+    
+          <article class="card pcard">
+            <div>
+              <div class="text-3xl">🖥️</div>
+              <h3 class="mt-2 text-lg font-bold text-slate-900">Systèmes &amp; virtualisation</h3>
+              <p class="mt-2 text-sm text-slate-600">Installation, administration et supervision de serveurs Windows et Linux, en environnement virtualisé.</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="chip">Windows Server 2022</span><span class="chip">Active Directory</span><span class="chip">GPO</span><span class="chip">PowerShell</span><span class="chip">Debian 12</span><span class="chip">Windows 11</span><span class="chip">VMware</span><span class="chip">VirtualBox</span>
+              </div>
+            </div>
+            <a href="projets.html#valdys" class="mt-5 text-sm text-blue-600 hover:underline">→ Projets Valdys et Active Directory</a>
+          </article>
+    
+          <article class="card pcard">
+            <div>
+              <div class="text-3xl">🌐</div>
+              <h3 class="mt-2 text-lg font-bold text-slate-900">Réseaux &amp; sécurité</h3>
+              <p class="mt-2 text-sm text-slate-600">Conception d'architectures segmentées, services réseau, routage et filtrage.</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="chip">TCP/IP · OSI</span><span class="chip">VLAN · VLSM</span><span class="chip">Cisco IOS</span><span class="chip">Packet Tracer</span><span class="chip">DHCP · DNS</span><span class="chip">Routage · NAT</span><span class="chip">Pare-feu</span>
+              </div>
+            </div>
+            <a href="projets.html#cisco" class="mt-5 text-sm text-blue-600 hover:underline">→ Projets Cisco et Cybersécurité</a>
+          </article>
+    
+          <article class="card pcard">
+            <div>
+              <div class="text-3xl">🎫</div>
+              <h3 class="mt-2 text-lg font-bold text-slate-900">Support &amp; gestion de parc</h3>
+              <p class="mt-2 text-sm text-slate-600">Gestion des incidents et demandes, inventaire du matériel et documentation des procédures.</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="chip">GLPI</span><span class="chip">Tickets · SLA</span><span class="chip">Inventaire (agents)</span><span class="chip">LDAP</span><span class="chip">Base de connaissances</span><span class="chip">RGPD</span><span class="chip">Veille</span>
+              </div>
+            </div>
+            <a href="projets.html#glpi" class="mt-5 text-sm text-blue-600 hover:underline">→ Projet GLPI</a>
+          </article>
+        </div>
+    
+        <!-- Savoir-être / niveaux -->
+        <div class="card mt-6">
+          <h3 class="font-bold text-slate-900">Niveau d'aisance estimé</h3>
+          <div class="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3 text-sm" id="levels"></div>
+          <p class="mt-4 text-xs text-slate-500">4 points : maîtrisé en autonomie · 3 : à l'aise avec une documentation · 2 : notions. <span class="todo">À ajuster.</span></p>
+        </div>
+      </section>
+
     <section id="cv" data-title="CV" class="reveal">
       <p class="eyebrow">Curriculum vitae</p>
       <h2 class="h2 mt-2">Mon CV</h2>
@@ -200,5 +272,14 @@
 <div id="site-footer"></div>
 <script src="assets/site.js"></script>
 <script src="assets/topology.js"></script>
+<script>
+(function(){
+  var data=[["Windows Server / AD",4],["DHCP · DNS",4],["GPO",3],["PowerShell",3],["Linux Debian",3],["GLPI",4],["Cisco · VLAN",3],["Routage · NAT",3],["Pare-feu · durcissement",2]];
+  var box=document.getElementById('levels');
+  data.forEach(function(d){var s='';for(var i=1;i<=4;i++)s+='<i class="'+(i<=d[1]?'on':'')+'"></i>';
+    var r=document.createElement('div');r.className='flex items-center justify-between gap-3';
+    r.innerHTML='<span class="text-slate-700">'+d[0]+'</span><span class="lvl" aria-label="niveau '+d[1]+' sur 4">'+s+'</span>';box.appendChild(r)});
+})();
+</script>
 </body>
 </html>
