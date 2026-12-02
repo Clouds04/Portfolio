@@ -8,12 +8,7 @@ Portfolio professionnel d'un étudiant en BTS Services Informatiques aux Organis
 
 | Page | Contenu |
 |---|---|
-| `index.html` | Présentation, BTS SIO, stages, CV, entreprises d'accueil, école |
-| `e5.html` | Épreuve E5 : tableau de synthèse et réalisations |
-| `e6.html` | Épreuve E6 : fiches de situation (réseau et système) |
-| `projets.html` | Projets : Active Directory, GLPI, cybersécurité, Cisco |
-| `veille.html` | Veille technologique et juridique (RGPD, CNIL, ANSSI) |
-| `certifications.html` | Certifications et attestations |
+| `index.html` | Page unique à défilement : présentation, stages, compétences, E5, E6, projets, veille, certifications |
 
 ## Technologies
 

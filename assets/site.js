@@ -2,36 +2,37 @@
 const SITE = {
   nom: 'Dicko Daouda Mahama',
   court: 'D. Mahama',
-  email: 'dickodaouda2004@gmail.com',            // ex. 'prenom.nom@mail.com'
-  linkedin: 'https://www.linkedin.com/in/daouda-mahama-dicko-',         // ex. 'https://www.linkedin.com/in/...'
-  github: '',           // ex. 'https://github.com/...'
+  email: 'dickodaouda2004@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/daouda-mahama-dicko-',
+  github: '',
   cv: 'assets/docs/CV.pdf',
 };
 
-const PAGES = [
-  ['index.html', 'Accueil'],
-  ['e5.html', 'E5'],
-  ['e6.html', 'E6'],
-  ['projets.html', 'Projets'],
-  ['veille.html', 'Veille'],
-  ['certifications.html', 'Certifications'],
+// Sections du portfolio (page unique à défilement) : [ancre, libellé, sections regroupées]
+const NAV = [
+  ['home', 'Accueil', ['home', 'explorer']],
+  ['candidat', 'Profil', ['candidat', 'bts', 'cv', 'ecole']],
+  ['stages', 'Stages', ['stages', 'entreprises']],
+  ['competences', 'Compétences', ['competences']],
+  ['e5', 'E5', ['e5']],
+  ['e6', 'E6', ['e6']],
+  ['projets', 'Projets', ['projets']],
+  ['veille', 'Veille', ['veille']],
+  ['certifications', 'Certifications', ['certifications']],
 ];
 
 (function () {
-  const current = location.pathname.split('/').pop() || 'index.html';
-
-  const links = PAGES.map(([href, label]) => {
-    const on = href === current;
-    return `<a href="${href}" class="px-3 py-2 rounded-lg text-sm font-medium ${on ? 'text-blue-700 bg-blue-100' : 'text-slate-700 hover:text-blue-700 hover:bg-blue-50'}">${label}</a>`;
-  }).join('');
+  const links = NAV.map(([id, label]) =>
+    `<a href="#${id}" data-nav="${id}" class="navl px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-blue-700 hover:bg-blue-50 transition">${label}</a>`
+  ).join('');
 
   document.getElementById('site-header').innerHTML = `
-  <header id="hdr" class="sticky top-0 z-40 bg-white/75 backdrop-blur border-b border-blue-100">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="index.html" class="font-extrabold text-slate-900 tracking-tight">${SITE.court}<span class="text-blue-600"> · SISR</span></a>
+  <header id="hdr" class="bg-white/75 backdrop-blur border-b border-blue-100">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <a href="#home" class="font-extrabold text-slate-900 tracking-tight shrink-0">${SITE.court}<span class="text-blue-600"> · SISR</span></a>
       <nav class="hidden md:flex items-center gap-1" aria-label="Navigation principale">${links}</nav>
     </div>
-    <nav id="mobile-nav" class="md:hidden flex flex-row gap-1 overflow-x-auto whitespace-nowrap border-t border-blue-100 px-3 py-1.5" style="scrollbar-width:none" aria-label="Pages du portfolio">${links}</nav>
+    <nav id="mobile-nav" class="md:hidden flex flex-row gap-1 overflow-x-auto whitespace-nowrap border-t border-blue-100 px-3 py-1.5" style="scrollbar-width:none" aria-label="Sections du portfolio">${links}</nav>
   </header>`;
 
   document.getElementById('site-footer').innerHTML = `
@@ -47,57 +48,44 @@ const PAGES = [
     </div>
   </footer>`;
 
-
   // Défilement fluide au clic sur une ancre (sans toucher au défilement à la molette)
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
     if (!a) return;
     const id = a.getAttribute('href').slice(1);
-    const target = id === 'top' ? document.body : document.getElementById(id);
-    if (!target) return;
+    if (!id) return;
+    const target = (id === 'top' || id === 'home') ? null : document.getElementById(id);
+    if (id !== 'top' && id !== 'home' && !target) return;
     e.preventDefault();
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (id === 'top') scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    if (!target) scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    history.replaceState(null, '', '#' + id);
+    history.replaceState(null, '', id === 'top' ? location.pathname : '#' + id);
   });
 
-  // Ombre du bandeau au défilement
+  // Ombre du bandeau + section active dans le menu
   const hdr = document.getElementById('hdr');
-  const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 8);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  // Barre de sections (suit le défilement, visible en permanence sous le bandeau)
-  (function () {
-    const secs = [...document.querySelectorAll('main section[data-title], main > header[data-title]')];
-    const home = document.getElementById('home');
-    const items = [];
-    if (home) items.push(['home', 'Accueil']);
-    secs.forEach(s => { if (s.id) items.push([s.id, s.dataset.title]); });
-    if (items.length < 2) return;
-    const bar = document.createElement('nav');
-    bar.id = 'secnav';
-    bar.setAttribute('aria-label', 'Sections de la page');
-    bar.className = 'border-t border-blue-100 bg-white/60';
-    bar.innerHTML = `<div class="max-w-6xl mx-auto px-4 flex items-center gap-1 overflow-x-auto whitespace-nowrap h-10 text-[13px]" style="scrollbar-width:none">${
-      items.map(([id, t]) => `<a href="#${id}" data-sec="${id}" class="secl px-3 py-1 rounded-full text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition">${t}</a>`).join('')
-    }</div>`;
-    document.getElementById('hdr').appendChild(bar);
-    const links = [...bar.querySelectorAll('.secl')];
-    const targets = items.map(([id]) => document.getElementById(id));
-    const spy = () => {
-      const y = (document.getElementById('hdr').offsetHeight || 100) + 40;
-      let cur = 0;
-      targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= y) cur = i; });
-      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) cur = targets.length - 1;
-      links.forEach((a, i) => {
-        const on = i === cur && scrollY > 40;
-        a.classList.toggle('bg-blue-100', on); a.classList.toggle('text-blue-700', on); a.classList.toggle('font-semibold', on);
-        if (on) { const box = a.parentElement; const l = a.offsetLeft - box.clientWidth / 2 + a.clientWidth / 2; if (Math.abs(box.scrollLeft - l) > 30) box.scrollTo({ left: l, behavior: 'smooth' }); }
-      });
-    };
-    addEventListener('scroll', spy, { passive: true }); addEventListener('resize', spy); spy();
-  })();
+  const navLinks = [...document.querySelectorAll('.navl')];
+  const spy = () => {
+    hdr.classList.toggle('scrolled', scrollY > 8);
+    const y = hdr.offsetHeight + 60;
+    let cur = 'home';
+    const all = NAV.flatMap(([id, , group]) => group.map(g => [g, id]));
+    let best = -1e9;
+    all.forEach(([sec, navId]) => {
+      const el = document.getElementById(sec); if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      if (top <= y && top > best) { best = top; cur = navId; }
+    });
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) cur = NAV[NAV.length - 1][0];
+    navLinks.forEach(a => {
+      const on = a.dataset.nav === cur;
+      a.classList.toggle('bg-blue-100', on); a.classList.toggle('text-blue-700', on); a.classList.toggle('font-semibold', on);
+    });
+    const m = document.getElementById('mobile-nav'); const act = m.querySelector('.font-semibold');
+    if (act) { const l = act.offsetLeft - m.clientWidth / 2 + act.clientWidth / 2; if (Math.abs(m.scrollLeft - l) > 30) m.scrollTo({ left: l, behavior: 'smooth' }); }
+  };
+  addEventListener('scroll', spy, { passive: true }); addEventListener('resize', spy); spy();
 
   // Apparition en cascade des grilles
   document.querySelectorAll('.stagger').forEach(g => [...g.children].forEach((c, i) => {
