@@ -168,7 +168,8 @@
             <div class="mt-5">
               <p class="text-xs text-slate-500"><strong class="text-blue-700">Blocs BTS :</strong> C1 Patrimoine · C2 Incidents · C5 Service IT</p>
               <div class="mt-3 flex flex-wrap gap-2"><span class="chip">Windows Server 2022</span><span class="chip">DHCP</span><span class="chip">DNS</span><span class="chip">Virtualisation</span><span class="chip">Support N1</span></div>
-              <a href="#e5-synthese" class="btn btn-ghost w-full justify-center mt-4">→ Voir dans le tableau de synthèse E5</a>
+              <a href="#vpn" class="btn btn-primary w-full justify-center mt-4">→ Projet réalisé en stage : VPN IPsec siège-agence</a>
+              <a href="#e5-synthese" class="btn btn-ghost w-full justify-center mt-2">→ Voir dans le tableau de synthèse E5</a>
             </div>
           </article>
     
@@ -379,6 +380,7 @@
           <tr><th colspan="8" class="!bg-blue-50 !text-blue-700">Réalisations en milieu professionnel — 1<sup>re</sup> année (SimpData Consulting)</th></tr>
           <tr><td>Installation de Windows Server 2022 sur une machine virtuelle, routage et configuration réseau du serveur</td><td>29/06/26 au 31/07/26</td><td class="text-center">●</td><td></td><td></td><td></td><td class="text-center">●</td><td></td></tr>
           <tr><td>Installation et configuration des services DHCP et DNS</td><td>29/06/26 au 31/07/26</td><td class="text-center">●</td><td></td><td></td><td></td><td class="text-center">●</td><td></td></tr>
+          <tr><td>Liaison sécurisée entre un siège et une agence : VPN IPsec site à site (AES-256), routage et validation, sur maquette Packet Tracer <a class="text-blue-600 hover:underline" href="#vpn">(projet VPN)</a></td><td>29/06/26 au 31/07/26</td><td class="text-center">●</td><td></td><td></td><td></td><td class="text-center">●</td><td></td></tr>
           <tr><td>Intervention pour optimiser le poste d'un agent client de la banque BMS</td><td>29/06/26 au 31/07/26</td><td></td><td class="text-center">●</td><td></td><td></td><td></td><td></td></tr>
 
           <tr><th colspan="8" class="!bg-blue-50 !text-blue-700">Réalisations en milieu professionnel — 2<sup>e</sup> année (CFA ITIS)</th></tr>
@@ -503,7 +505,7 @@
   <header class="reveal">
     <p class="eyebrow">Réalisations, architectures &amp; rapports techniques</p>
     <h2 class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mt-2">Mes projets</h2>
-    <p class="mt-4 max-w-3xl text-slate-600">Cinq projets réalisés en formation et en stage. Pour chacun : un résumé, les blocs de compétences mobilisés, une <strong>fiche technique détaillée</strong> à consulter directement sur la page (étapes, commandes, captures) et le <strong>rapport complet</strong> en PDF.</p>
+    <p class="mt-4 max-w-3xl text-slate-600">Six projets réalisés en formation et en stage. Pour chacun : un résumé, les blocs de compétences mobilisés, une <strong>fiche technique détaillée</strong> à consulter directement sur la page (étapes, commandes, captures) et le <strong>rapport complet</strong> en PDF.</p>
     <div class="mt-5 flex flex-wrap gap-2 text-sm" id="filters">
       <button class="chip" data-f="all">Tous</button>
       <button class="chip" data-f="stage">Stage</button>
@@ -537,6 +539,28 @@
       </div>
     </article>
 
+    <!-- VPN IPSEC -->
+    <article id="vpn" class="card pcard" data-cat="stage reseau secu">
+      <div>
+        <div class="flex justify-between items-center gap-2"><span class="chip">Stage 1 · SimpData Consulting</span><span class="text-xs text-slate-500">Juil. 2026</span></div>
+        <h2 class="mt-3 text-xl font-bold text-slate-900">VPN IPsec site à site entre un siège et une agence</h2>
+        <p class="mt-2 text-sm text-slate-600">Liaison chiffrée entre deux sites à travers un « Internet » simulé, réalisée sous Cisco Packet Tracer : 3 routeurs, 2 switchs, tunnel IPsec AES-256.</p>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><strong>Routage :</strong> adressage des liens WAN et routes par défaut vers le FAI.</li>
+          <li><strong>Sécurité :</strong> licence securityk9, tunnel IPsec en deux phases, ACL du trafic protégé.</li>
+          <li><strong>Preuves :</strong> ping avant et après le VPN, <code class="i">show crypto isakmp sa</code> et <code class="i">ipsec sa</code>.</li>
+        </ul>
+      </div>
+      <div class="mt-5">
+        <p class="text-xs text-slate-500"><strong class="text-blue-700">Blocs BTS :</strong> C1 Patrimoine · C5 Service IT</p>
+        <div class="mt-3 flex flex-wrap gap-2"><span class="chip">Cisco IOS</span><span class="chip">IPsec / IKE</span><span class="chip">AES-256</span><span class="chip">ACL</span><span class="chip">Packet Tracer</span></div>
+        <div class="mt-4 grid gap-2">
+          <button class="btn btn-primary w-full justify-center" data-open="m-vpn">→ Consulter la fiche technique</button>
+          <a data-dl download href="assets/docs/Procedure-VPN-IPsec-Siege-Agence.pdf" class="btn btn-ghost w-full justify-center">📄 Rapport complet (PDF)</a>
+          <a data-dl download href="assets/docs/Projet_VPN_IPsec_siege-agence.pkt" class="btn btn-ghost w-full justify-center">💾 Maquette Packet Tracer (.pkt)</a>
+        </div>
+      </div>
+    </article>
     <!-- AD -->
     <article id="ad" class="card pcard" data-cat="systeme">
       <div>
@@ -980,6 +1004,91 @@ id mgarnier    # le compte du domaine est reconnu</pre>
  </div>
 </div>
 
+<div class="overlay" id="m-vpn" role="dialog" aria-modal="true" aria-label="Fiche technique VPN IPsec">
+ <div class="sheet">
+  <div class="sheet-bar"><button class="btn btn-ghost !py-1 !px-3 text-sm" data-close>← Retour aux projets</button><button class="btn btn-ghost !py-1 !px-3 text-sm" data-close>✕ Fermer</button></div>
+  <div class="sheet-body">
+    <p class="eyebrow">Stage 1 · SimpData Consulting · Juillet 2026</p>
+    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mt-2">VPN IPsec site à site : siège et agence</h2>
+    <p class="italic text-slate-500">Projet réalisé sur maquette Cisco Packet Tracer · entreprise et sites fictifs</p>
+    <div class="mt-3 flex flex-wrap gap-2"><span class="chip">Cisco IOS</span><span class="chip">IPsec / IKE</span><span class="chip">AES-256 · SHA</span><span class="chip">ACL</span><span class="chip">Routage statique</span></div>
+    <div class="callout"><strong>OBJECTIF :</strong> relier de façon sécurisée un siège et une agence qui ne communiquent que par Internet : un tunnel VPN IPsec chiffre les échanges entre les deux sites, et on le prouve avec les commandes de contrôle.</div>
+
+    <h3>1. Architecture et plan d'adressage</h3>
+    <p>Trois routeurs : <strong>R-SIEGE</strong> et <strong>R-AGENCE</strong> (Cisco 1941) sont les extrémités du tunnel, <strong>R-FAI</strong> (Cisco 2911) simule Internet et ne connaît pas le VPN.</p>
+    <div class="mt-4 overflow-x-auto rounded-xl border border-blue-100">
+      <table class="tbl w-full text-sm min-w-[560px]">
+        <thead><tr><th>Réseau</th><th>Adressage</th><th>Équipements</th></tr></thead>
+        <tbody>
+          <tr><td>LAN siège</td><td>172.16.10.0/24 et 172.16.20.0/24</td><td>PC-DIR, SRV-INT (172.16.20.10)</td></tr>
+          <tr><td>LAN agence</td><td>172.16.30.0/24</td><td>PC-AGENCE, passerelle .1</td></tr>
+          <tr><td>WAN siège ↔ FAI</td><td>203.0.113.0/30</td><td>R-SIEGE .2 · R-FAI .1</td></tr>
+          <tr><td>WAN FAI ↔ agence</td><td>198.51.100.0/30</td><td>R-FAI .1 · R-AGENCE .2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure><img data-ph src="assets/img/vpn-1.webp" alt="Topologie du projet VPN"><figcaption>Schéma 1 — Topologie Packet Tracer : siège, « Internet » (FAI) et agence.</figcaption></figure>
+
+    <h3>2. Routage : relier les sites</h3>
+    <p>Chaque routeur de bordure a une <strong>route par défaut</strong> vers le FAI. Le FAI n'a pas besoin de route : ses deux réseaux lui sont directement connectés. Sans VPN, le ping de l'agence vers le serveur du siège échoue, car le FAI ne route pas les adresses privées.</p>
+    <pre class="code">R-SIEGE(config)# ip route 0.0.0.0 0.0.0.0 203.0.113.1
+R-AGENCE(config)# ip route 0.0.0.0 0.0.0.0 198.51.100.1</pre>
+    <div class="shots">
+      <figure><img data-ph src="assets/img/vpn-2.png" alt="Interfaces de R-FAI"><figcaption>Capture 2 — R-FAI : trois interfaces <em>up/up</em>.</figcaption></figure>
+      <figure><img data-ph src="assets/img/vpn-3.png" alt="Ping R-SIEGE vers R-AGENCE"><figcaption>Capture 3 — R-SIEGE joint l'adresse publique de l'agence.</figcaption></figure>
+    </div>
+    <figure><img data-ph src="assets/img/vpn-4.png" alt="Ping échoué avant le VPN"><figcaption>Capture 4 — Avant le VPN : 100 % de perte entre l'agence et le siège.</figcaption></figure>
+
+    <h3>3. Licence securityk9</h3>
+    <p>Les commandes de chiffrement sont verrouillées sur les routeurs 1941. On active le package <code class="i">securityk9</code>, on enregistre, puis on redémarre.</p>
+    <pre class="code">R-SIEGE(config)# license boot module c1900 technology-package securityk9
+R-SIEGE# copy running-config startup-config
+R-SIEGE# reload
+R-SIEGE# show version</pre>
+    <figure><img data-ph src="assets/img/vpn-5.png" alt="show version securityk9"><figcaption>Capture 5 — <code>show version</code> : le package securityk9 est actif.</figcaption></figure>
+
+    <h3>4. Tunnel IPsec</h3>
+    <p>Quatre questions à régler sur chaque routeur de bordure, avec les mêmes réponses des deux côtés (seuls le pair et le sens de l'ACL s'inversent) :</p>
+    <div class="mt-4 overflow-x-auto rounded-xl border border-blue-100">
+      <table class="tbl w-full text-sm min-w-[560px]">
+        <thead><tr><th>Question</th><th>Réponse</th><th>Commande</th></tr></thead>
+        <tbody>
+          <tr><td>Comment s'identifier ? (phase 1)</td><td>Clé partagée, chiffrement AES-256</td><td><code class="i">crypto isakmp policy</code> et <code class="i">crypto isakmp key</code></td></tr>
+          <tr><td>Quel trafic protéger ?</td><td>Siège ↔ agence uniquement</td><td><code class="i">ip access-list extended VPN-TRAFIC</code></td></tr>
+          <tr><td>Comment le protéger ? (phase 2)</td><td>AES-256 et SHA</td><td><code class="i">crypto ipsec transform-set TS-VPN</code></td></tr>
+          <tr><td>Où l'appliquer ?</td><td>Sur l'interface vers Internet</td><td><code class="i">crypto map CMAP-WAN</code> sur Gi0/1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <pre class="code">crypto isakmp policy 10
+ encryption aes 256
+ authentication pre-share
+crypto isakmp key CleLab-2026 address 198.51.100.2
+ip access-list extended VPN-TRAFIC
+ permit ip 172.16.10.0 0.0.0.255 172.16.30.0 0.0.0.255
+crypto ipsec transform-set TS-VPN esp-aes 256 esp-sha-hmac
+crypto map CMAP-WAN 10 ipsec-isakmp
+ set peer 198.51.100.2
+ set transform-set TS-VPN
+ match address VPN-TRAFIC
+interface g0/1
+ crypto map CMAP-WAN</pre>
+    <figure><img data-ph src="assets/img/vpn-6.png" alt="Configuration IPsec de R-SIEGE"><figcaption>Capture 6 — Configuration IPsec saisie sur R-SIEGE (R-AGENCE reçoit la même en miroir).</figcaption></figure>
+
+    <h3>5. Validation</h3>
+    <p>Le ping de l'agence vers le serveur du siège, qui échouait, réussit maintenant. Le premier essai peut échouer : le tunnel se monte au premier paquet. <code class="i">show crypto isakmp sa</code> affiche l'état <code class="i">QM_IDLE</code> (phase 1 active) et <code class="i">show crypto ipsec sa</code> montre les compteurs <em>encaps</em> et <em>decaps</em> qui augmentent à chaque ping : le trafic est bien chiffré.</p>
+    <figure><img data-ph src="assets/img/vpn-7.png" alt="Ping réussi à travers le VPN"><figcaption>Capture 7 — Ping à travers le tunnel : 4 réponses sur 4.</figcaption></figure>
+    <div class="shots">
+      <figure><img data-ph src="assets/img/vpn-8.png" alt="show crypto isakmp sa"><figcaption>Capture 8 — Phase 1 : <code>QM_IDLE</code>.</figcaption></figure>
+      <figure><img data-ph src="assets/img/vpn-9.png" alt="show crypto ipsec sa"><figcaption>Capture 9 — Phase 2 : paquets chiffrés et déchiffrés.</figcaption></figure>
+    </div>
+
+    <h3>Bilan et limites</h3>
+    <p>Les échanges entre le siège et l'agence sont confidentiels (AES-256) et protégés contre toute modification (SHA) ; le FAI ne voit passer que du trafic chiffré (protocole ESP). Limites : clé pré-partagée (des certificats seraient plus sûrs), un seul tunnel sans redondance, IKEv2 non disponible dans Packet Tracer.</p>
+    <div class="mt-6 flex flex-wrap gap-3"><a data-dl download href="assets/docs/Procedure-VPN-IPsec-Siege-Agence.pdf" class="btn btn-primary">📄 Télécharger le rapport complet (PDF)</a><a data-dl download href="assets/docs/Projet_VPN_IPsec_siege-agence.pkt" class="btn btn-ghost">💾 Maquette Packet Tracer (.pkt)</a></div>
+  </div>
+ </div>
+</div>
 <div class="overlay" id="m-ad" role="dialog" aria-modal="true" aria-label="Fiche technique Active Directory">
  <div class="sheet">
   <div class="sheet-bar"><button class="btn btn-ghost !py-1 !px-3 text-sm" data-close>← Retour aux projets</button><button class="btn btn-ghost !py-1 !px-3 text-sm" data-close>✕ Fermer</button></div>
