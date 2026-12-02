@@ -30,11 +30,8 @@ const PAGES = [
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
       <a href="index.html" class="font-extrabold text-slate-900 tracking-tight">${SITE.court}<span class="text-blue-600"> · SISR</span></a>
       <nav class="hidden md:flex items-center gap-1" aria-label="Navigation principale">${links}</nav>
-      <button id="menu-btn" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-blue-50" aria-label="Menu" aria-expanded="false">
-        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
     </div>
-    <nav id="mobile-nav" class="hidden md:hidden border-t border-blue-100 px-4 py-3 flex flex-col">${links}</nav>
+    <nav id="mobile-nav" class="md:hidden flex flex-row gap-1 overflow-x-auto whitespace-nowrap border-t border-blue-100 px-3 py-1.5" style="scrollbar-width:none" aria-label="Pages du portfolio">${links}</nav>
   </header>`;
 
   document.getElementById('site-footer').innerHTML = `
@@ -50,12 +47,6 @@ const PAGES = [
     </div>
   </footer>`;
 
-  const btn = document.getElementById('menu-btn');
-  const mnav = document.getElementById('mobile-nav');
-  btn.addEventListener('click', () => {
-    const open = mnav.classList.toggle('hidden') === false;
-    btn.setAttribute('aria-expanded', open);
-  });
 
   // Défilement fluide au clic sur une ancre (sans toucher au défilement à la molette)
   document.addEventListener('click', e => {
