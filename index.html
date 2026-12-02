@@ -615,6 +615,7 @@
     <div class="mt-6 flex flex-wrap gap-3">
       <a href="#actualites" class="btn btn-primary">Les 5 actualités</a>
       <a href="#juridique" class="btn btn-ghost">Comparaison juridique</a>
+      <a href="#flux-rss" class="btn btn-ghost">Mon flux RSS</a>
     </div>
   </header>
 
@@ -729,6 +730,45 @@
     <p class="mt-3 text-xs text-slate-500">Analyse indicative, à relire sur <a class="text-blue-600 hover:underline" href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a> et <a class="text-blue-600 hover:underline" href="https://cyber.gouv.fr" target="_blank" rel="noopener">cyber.gouv.fr</a>. Cadre européen : directive NIS 2 (gestion des vulnérabilités, continuité, signalement des incidents) ; statut de la transposition française à vérifier sur Légifrance.</p>
   </section>
 
+  <!-- MON FLUX RSS -->
+  <section id="flux-rss" class="reveal">
+    <p class="eyebrow">Veille automatisée</p>
+    <h2 class="h2 mt-2">Mon flux RSS : « Disponibilité et résilience des services numériques »</h2>
+    <p class="mt-3 max-w-3xl text-sm text-slate-600">J'ai créé un flux RSS sur RSS.app à partir du thème de ma veille. Il collecte automatiquement les articles de presse récents sur le sujet, que je lis ensuite pour <strong class="text-slate-800">filtrer</strong> (source fiable, date) puis <strong class="text-slate-800">analyser</strong> (cause, impact, conformité).</p>
+    <div class="mt-4 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href="https://rss.app/feeds/ttcRDfYjQQ5k2nxW.xml" target="_blank" rel="noopener">📡 Ouvrir mon flux RSS</a>
+    </div>
+
+    <h3 class="mt-8 font-bold text-slate-900">Derniers articles collectés <span class="text-xs font-normal text-slate-500">(état du flux au 02/12/2026)</span></h3>
+    <div class="grid md:grid-cols-2 gap-4 mt-4 text-sm">
+      <article class="card flex flex-col">
+        <div class="flex flex-wrap items-center gap-2"><span class="chip">Souveraineté numérique</span><span class="text-xs text-slate-500">26/11/2026 · Le Matin</span></div>
+        <h4 class="mt-2 font-bold text-slate-900">Datacenters, cloud et cybersécurité : inwi détaille sa stratégie de souveraineté numérique</h4>
+        <p class="mt-1 text-slate-600">L'opérateur veut répondre aux besoins d'hébergement et de protection des données des entreprises et des administrations.</p>
+        <a class="mt-auto pt-3 font-semibold text-blue-600 hover:underline" href="https://lematin.ma/economie/inwi-detaille-sa-strategie-de-souverainete-numerique/377837" target="_blank" rel="noopener">Lire l'article →</a>
+      </article>
+      <article class="card flex flex-col">
+        <div class="flex flex-wrap items-center gap-2"><span class="chip chip-ko">Continuité d'activité</span><span class="text-xs text-slate-500">25/11/2026 · ZDNet</span></div>
+        <h4 class="mt-2 font-bold text-slate-900">Cyberattaque contre un hôpital : la continuité des soins se prépare aussi dans les systèmes informatiques</h4>
+        <p class="mt-1 text-slate-600">Après l'attaque ayant forcé le CHU de Guadeloupe à déclencher son plan blanc : maîtrise des prestataires, sauvegardes immuables et tests réguliers de reprise d'activité.</p>
+        <a class="mt-auto pt-3 font-semibold text-blue-600 hover:underline" href="https://www.zdnet.fr/tribune/alexandra-bejan-synology-france-cyberattaque-contre-un-hopital-la-continuite-des-soins-se-prepare-aussi-dans-les-systemes-informatiques-508507.htm" target="_blank" rel="noopener">Lire l'article →</a>
+      </article>
+      <article class="card flex flex-col">
+        <div class="flex flex-wrap items-center gap-2"><span class="chip chip-warn">Résilience d'Internet</span><span class="text-xs text-slate-500">10/11/2026 · Solutions Numériques</span></div>
+        <h4 class="mt-2 font-bold text-slate-900">Internet français : des infrastructures mieux protégées, des dépendances toujours aussi fortes</h4>
+        <p class="mt-1 text-slate-600">Rapport 2026 de l'ANSSI et de l'Afnic : protocoles plus sûrs, mais concentration persistante des infrastructures et des fournisseurs.</p>
+        <a class="mt-auto pt-3 font-semibold text-blue-600 hover:underline" href="https://www.solutions-numeriques.com/internet-francais-des-infrastructures-mieux-protegees-des-dependances-toujours-aussi-fortes/" target="_blank" rel="noopener">Lire l'article →</a>
+      </article>
+      <article class="card flex flex-col">
+        <div class="flex flex-wrap items-center gap-2"><span class="chip">Infrastructures</span><span class="text-xs text-slate-500">30/10/2026 · We Are Tech Africa</span></div>
+        <h4 class="mt-2 font-bold text-slate-900">Seychelles : un cloud souverain et deux datacenters pour soutenir la transformation numérique</h4>
+        <p class="mt-1 text-slate-600">Le développement numérique repose sur la disponibilité d'infrastructures robustes.</p>
+        <a class="mt-auto pt-3 font-semibold text-blue-600 hover:underline" href="https://www.wearetech.africa/fr/fils/actualites/gestion-publique/seychelles-un-cloud-souverain-et-deux-datacenters-pour-soutenir-la-transformation-numerique" target="_blank" rel="noopener">Lire l'article →</a>
+      </article>
+    </div>
+    <p class="mt-3 text-xs text-slate-500">Résumés tirés du flux et des sites sources ; le flux se met à jour automatiquement, cette liste en est un instantané.</p>
+  </section>
+
   <!-- OUTILS + SYNTHÈSE -->
   <section id="methode" class="reveal">
     <h2 class="h2">Mes outils de veille</h2>
@@ -742,7 +782,7 @@
       </div>
       <p class="mt-3">Collecter → filtrer (source fiable, date) → analyser (cause, impact, conformité) → présenter.</p>
       <div class="mt-4 pt-4 border-t border-blue-100">
-        <h3 class="font-bold text-slate-900"><span aria-hidden="true">📡</span> Flux RSS suivis</h3>
+        <h3 class="font-bold text-slate-900"><span aria-hidden="true">📡</span> Autres flux RSS suivis</h3>
         <p class="mt-1 text-slate-600">Ces flux se suivent dans un lecteur RSS : les nouveautés arrivent seules, sans avoir à visiter chaque site.</p>
         <ul class="mt-3 grid sm:grid-cols-2 gap-3">
           <li class="rounded-xl border border-blue-100 p-3"><strong class="text-slate-900">CERT-FR · alertes de sécurité</strong><br><span class="text-xs text-slate-500">Failles critiques et alertes officielles (ANSSI)</span><br><a class="chip hover:bg-blue-100 mt-2 inline-block" href="https://cert.cyber.gouv.fr/alerte/feed/" target="_blank" rel="noopener">RSS · s'abonner →</a></li>
