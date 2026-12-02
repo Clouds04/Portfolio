@@ -5,7 +5,7 @@ const SITE = {
   email: 'dickodaouda2004@gmail.com',            // ex. 'prenom.nom@mail.com'
   linkedin: 'https://www.linkedin.com/in/daouda-mahama-dicko-',         // ex. 'https://www.linkedin.com/in/...'
   github: '',           // ex. 'https://github.com/...'
-  cv: 'assets/docs/CV%20Dicko%20Daouda%20Alternance.pdf',
+  cv: 'assets/docs/CV.pdf',
 };
 
 const PAGES = [
@@ -75,6 +75,38 @@ const PAGES = [
   const hdr = document.getElementById('hdr');
   const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Barre de sections (suit le défilement, visible en permanence sous le bandeau)
+  (function () {
+    const secs = [...document.querySelectorAll('main section[data-title], main > header[data-title]')];
+    const home = document.getElementById('home');
+    const items = [];
+    if (home) items.push(['home', 'Accueil']);
+    secs.forEach(s => { if (s.id) items.push([s.id, s.dataset.title]); });
+    if (items.length < 2) return;
+    const bar = document.createElement('nav');
+    bar.id = 'secnav';
+    bar.setAttribute('aria-label', 'Sections de la page');
+    bar.className = 'border-t border-blue-100 bg-white/60';
+    bar.innerHTML = `<div class="max-w-6xl mx-auto px-4 flex items-center gap-1 overflow-x-auto whitespace-nowrap h-10 text-[13px]" style="scrollbar-width:none">${
+      items.map(([id, t]) => `<a href="#${id}" data-sec="${id}" class="secl px-3 py-1 rounded-full text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition">${t}</a>`).join('')
+    }</div>`;
+    document.getElementById('hdr').appendChild(bar);
+    const links = [...bar.querySelectorAll('.secl')];
+    const targets = items.map(([id]) => document.getElementById(id));
+    const spy = () => {
+      const y = (document.getElementById('hdr').offsetHeight || 100) + 40;
+      let cur = 0;
+      targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= y) cur = i; });
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) cur = targets.length - 1;
+      links.forEach((a, i) => {
+        const on = i === cur && scrollY > 40;
+        a.classList.toggle('bg-blue-100', on); a.classList.toggle('text-blue-700', on); a.classList.toggle('font-semibold', on);
+        if (on) { const box = a.parentElement; const l = a.offsetLeft - box.clientWidth / 2 + a.clientWidth / 2; if (Math.abs(box.scrollLeft - l) > 30) box.scrollTo({ left: l, behavior: 'smooth' }); }
+      });
+    };
+    addEventListener('scroll', spy, { passive: true }); addEventListener('resize', spy); spy();
+  })();
 
   // Apparition en cascade des grilles
   document.querySelectorAll('.stagger').forEach(g => [...g.children].forEach((c, i) => {

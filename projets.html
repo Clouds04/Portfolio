@@ -202,14 +202,14 @@
         </tbody>
       </table>
     </div>
-    <figure><img data-ph src="assets/img/valdys-1.png" alt="Schéma réseau Valdys"><figcaption>Schéma 1 — Topologie du projet (Packet Tracer).</figcaption></figure>
+    <figure><img data-ph src="assets/img/valdys-1.png" alt="Schéma réseau Valdys"><figcaption>Schéma 1 — Architecture du projet.</figcaption></figure>
 
     <h3>2. Serveur de routage et NAT (VLD-RTR01)</h3>
     <p>Installation du rôle <strong>Accès à distance</strong> (service de rôle Routage), activation du <strong>NAT</strong> avec l'interface NAT en public et LAN1 et LAN2 en privé. Le routage relie directement les deux réseaux. Un pare-feu bloque le ping par défaut ; une règle ICMP est créée sur chaque serveur.</p>
     <pre class="code">New-NetFirewallRule -DisplayName "ICMPv4 Echo In" -Protocol ICMPv4 `
   -IcmpType 8 -Direction Inbound -Action Allow -Profile Any
 ping 8.8.8.8   # le NAT fonctionne</pre>
-    <figure><img data-ph src="assets/img/valdys-2.png" alt="Console Routage et accès distant"><figcaption>Capture 2 — Console Routage et accès distant : NAT en public, LAN1 et LAN2 en privé.</figcaption></figure>
+    <figure><img data-ph src="assets/img/valdys-2.png" alt="Console Routage et accès distant"><figcaption>Capture 2 — Console Routage et accès distant : interfaces LAN1 et LAN2 et agent de relais DHCP.</figcaption></figure>
 
     <h3>3. DNS : zones directe, inverses et secondaire</h3>
     <p>Zone directe <code class="i">valdys.lan</code> et deux zones inverses (une par réseau), enregistrements A et CNAME (<code class="i">glpi.valdys.lan</code>), redirecteurs <code class="i">8.8.8.8</code> et <code class="i">1.1.1.1</code>. Le serveur DNS de VLD-DC02 reçoit les zones par transfert. Tests de résolution :</p>
@@ -256,8 +256,8 @@ repadmin /replsummary ; dcdiag /q   # contrôle de la réplication</pre>
       </table>
     </div>
     <div class="shots">
-      <figure><img data-ph src="assets/img/valdys-5.png" alt="Console de gestion des GPO"><figcaption>Capture 5 — GPO liées au domaine.</figcaption></figure>
-      <figure><img data-ph src="assets/img/valdys-6.png" alt="Résultat gpresult"><figcaption>Capture 6 — Résultat sur le poste client (gpresult).</figcaption></figure>
+      <figure><img data-ph src="assets/img/valdys-5.png" alt="Unités d'organisation Active Directory"><figcaption>Capture 5 — Arborescence des unités d'organisation.</figcaption></figure>
+      <figure><img data-ph src="assets/img/valdys-6.png" alt="Poste Debian dans le domaine"><figcaption>Capture 6 — Poste Debian joint au domaine (commande id).</figcaption></figure>
     </div>
 
     <h3>8. Postes clients et GLPI</h3>
