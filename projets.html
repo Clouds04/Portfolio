@@ -188,7 +188,7 @@
     <div class="callout"><strong>OBJECTIF :</strong> construire avant tout déploiement réel l'infrastructure interne sécurisée de Valdys Technologies (infogérance pour PME) : routage, annuaire, DNS, DHCP, GPO et outil de support, avec tolérance de panne sur un second contrôleur de domaine.</div>
 
     <h3>1. Architecture et plan d'adressage</h3>
-    <p>Six machines virtuelles réparties sur deux réseaux internes, <code class="i">192.168.10.0/24</code> (LAN1) et <code class="i">192.168.20.0/24</code> (LAN2). Le routeur VLD-RTR01 possède trois cartes (NAT, LAN1, LAN2) : c'est l'unique sortie vers Internet.</p>
+    <p>Machines virtuelles réparties sur deux réseaux internes, <code class="i">192.168.10.0/24</code> (LAN1) et <code class="i">192.168.20.0/24</code> (LAN2). Le routeur VLD-RTR01 possède trois cartes (NAT, LAN1, LAN2) : c'est l'unique sortie vers Internet.</p>
     <div class="mt-4 overflow-x-auto rounded-xl border border-blue-100">
       <table class="tbl w-full text-sm min-w-[560px]">
         <thead><tr><th>Machine</th><th>Système</th><th>Rôle</th><th>Adresse</th></tr></thead>
@@ -197,8 +197,8 @@
           <tr><td>VLD-DC01</td><td>Windows Server 2022</td><td>AD DS, DNS, DHCP, partages</td><td>192.168.10.10</td></tr>
           <tr><td>VLD-DC02</td><td>Windows Server 2022</td><td>AD DS, DNS, DHCP de secours</td><td>192.168.20.10</td></tr>
           <tr><td>VLD-GLPI01</td><td>Debian 12</td><td>GLPI, Apache, MariaDB</td><td>192.168.20.20</td></tr>
-          <tr><td>VLD-WIN11</td><td>Windows 11</td><td>Poste client</td><td>DHCP (.100 à .200)</td></tr>
-          <tr><td>VLD-DEB01</td><td>Debian 12 (XFCE)</td><td>Poste client</td><td>Réservation 192.168.10.50</td></tr>
+          <tr><td>VLD-WIN10</td><td>Windows 10</td><td>Poste client</td><td>Réservation DHCP 192.168.10.50</td></tr>
+          <tr><td>VLD-DEB01</td><td>Debian (XFCE)</td><td>Poste client</td><td>DHCP (.100 à .200)</td></tr>
         </tbody>
       </table>
     </div>
@@ -232,7 +232,7 @@ New-ADGroup -Name "GDL_Services_RH_RW" -GroupScope DomainLocal -GroupCategory Se
 Add-ADGroupMember -Identity "GDL_Services_RH_RW" -Members "GG_RH"
 repadmin /replsummary ; dcdiag /q   # contrôle de la réplication</pre>
 
-    <h3>6. Partages et script de création des comptes</h3>
+    <h3>6. Partages et script de création des comptes <span class="chip chip-warn">partages faits, script en cours</span></h3>
     <p>Un dossier partagé par service, accessible à son seul groupe (permissions NTFS, énumération basée sur l'accès). Un script PowerShell lit un fichier CSV et, pour chaque ligne, crée le compte, l'ajoute à ses groupes, crée le dossier personnel et le monte en lecteur <code class="i">P:</code>. Il peut être relancé sans doublon.</p>
     <pre class="code">foreach ($u in Import-Csv -Path $Csv -Delimiter ";" -Encoding UTF8) {
     if (-not (Get-ADUser -Filter "SamAccountName -eq '$($u.Login)'")) {
@@ -242,7 +242,7 @@ repadmin /replsummary ; dcdiag /q   # contrôle de la réplication</pre>
     Set-ADUser -Identity $u.Login -HomeDrive "P:" -HomeDirectory "\\VLD-DC01\Perso`$\$($u.Login)"
 }</pre>
 
-    <h3>7. Stratégies de groupe (GPO)</h3>
+    <h3>7. Stratégies de groupe (GPO) <span class="chip chip-warn">en cours</span></h3>
     <div class="mt-4 overflow-x-auto rounded-xl border border-blue-100">
       <table class="tbl w-full text-sm min-w-[560px]">
         <thead><tr><th>GPO</th><th>Effet</th><th>Cible</th></tr></thead>
@@ -260,17 +260,17 @@ repadmin /replsummary ; dcdiag /q   # contrôle de la réplication</pre>
       <figure><img data-ph src="assets/img/valdys-6.png" alt="Poste Debian dans le domaine"><figcaption>Capture 6 — Poste Debian joint au domaine (commande id).</figcaption></figure>
     </div>
 
-    <h3>8. Postes clients et GLPI</h3>
-    <p>Le poste Windows rejoint le domaine depuis les paramètres système ; le poste Debian avec <code class="i">realmd</code> et <code class="i">sssd</code>. GLPI est installé sur Debian (Apache, PHP, MariaDB) puis relié à l'annuaire en LDAP avec un compte de service à droits minimaux. Trois agents remontent l'inventaire, puis quatre tickets sont traités de l'ouverture à la clôture, avec catégories, SLA et base de connaissances.</p>
+    <h3>8. Postes clients et GLPI <span class="chip chip-warn">postes faits, GLPI en cours</span></h3>
+    <p>Le poste Windows 10 rejoint le domaine depuis les paramètres système ; le poste Debian avec <code class="i">realmd</code> et <code class="i">sssd</code>. GLPI est installé sur Debian (Apache, PHP, MariaDB) puis relié à l'annuaire en LDAP avec un compte de service à droits minimaux. Trois agents remontent l'inventaire, puis quatre tickets sont traités de l'ouverture à la clôture, avec catégories, SLA et base de connaissances.</p>
     <pre class="code">sudo realm discover valdys.lan
 sudo realm join --verbose -U Administrateur valdys.lan
 id mgarnier    # le compte du domaine est reconnu</pre>
 
-    <h3>9. Test de panne</h3>
+    <h3>9. Test de panne <span class="chip chip-warn">en cours</span></h3>
     <p>Le contrôleur principal est éteint brutalement. Un client de LAN1 obtient quand même une adresse (fournie par VLD-DC02 grâce au relais), résout les noms et ouvre une session avec un compte du domaine.</p>
 
     <h3>Bilan et limites</h3>
-    <p>L'infrastructure répond aux douze tests de recette du projet. Deux limites sont relevées : les partages restent sur un seul serveur (piste : DFS ou serveur de fichiers dédié) et la liaison LDAP du port 389 n'est pas chiffrée (à remplacer par LDAPS en production).</p>
+    <p>Le routage, le DNS, le DHCP avec basculement, l'annuaire, le second contrôleur et les deux postes clients sont opérationnels ; les GPO, GLPI et le test de panne restent à terminer. Deux limites sont relevées : les partages restent sur un seul serveur (piste : DFS ou serveur de fichiers dédié) et la liaison LDAP du port 389 n'est pas chiffrée (à remplacer par LDAPS en production).</p>
     <div class="mt-6"><a data-dl download href="assets/docs/Projet-Valdys.pdf" class="btn btn-primary">📄 Télécharger le rapport complet (PDF)</a></div>
   </div>
  </div>
