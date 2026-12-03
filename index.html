@@ -1191,7 +1191,19 @@ interface g0/1
   <div class="sheet-body">
     <p class="eyebrow">Attestation</p>
     <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mt-2">Atelier RGPD — CNIL</h2>
-    <div class="att-viewer mt-4" data-att="assets/docs/attestations/Attestation-CNIL"></div>
+    <p class="mt-3 text-sm text-slate-500">Attestation de suivi de l'Atelier RGPD et certificats de réussite des modules.</p>
+    <h3 class="mt-8 text-lg font-bold text-slate-900">Attestation de suivi</h3>
+    <div class="att-viewer mt-3" data-att="assets/docs/attestations/Attestation_de_suivi"></div>
+    <h3 class="mt-8 text-lg font-bold text-slate-900">Certificat — Module 1</h3>
+    <div class="att-viewer mt-3" data-att="assets/docs/attestations/Certificat_Module1_RGPD"></div>
+    <h3 class="mt-8 text-lg font-bold text-slate-900">Certificat — Module 2</h3>
+    <div class="att-viewer mt-3" data-att="assets/docs/attestations/Certificat_Module2_RGPD"></div>
+    <h3 class="mt-8 text-lg font-bold text-slate-900">Certificat — Module 3</h3>
+    <div class="att-viewer mt-3" data-att="assets/docs/attestations/Certificat_Module3_RGPD"></div>
+    <h3 class="mt-8 text-lg font-bold text-slate-900">Certificat — Module 4</h3>
+    <div class="att-viewer mt-3" data-att="assets/docs/attestations/Certificat_Module4_RGPD"></div>
+    <h3 class="mt-8 text-lg font-bold text-slate-900">Certificat — Module 5</h3>
+    <div class="att-viewer mt-3" data-att="assets/docs/attestations/Certificat_Module5_RGPD"></div>
   </div>
  </div>
 </div>
@@ -1257,7 +1269,7 @@ interface g0/1
 (function(){
   var body=document.body;
   function loadAtt(o){
-    var v=o.querySelector('.att-viewer');if(!v||v.dataset.done)return;v.dataset.done='1';
+    o.querySelectorAll('.att-viewer').forEach(function(v){if(v.dataset.done)return;v.dataset.done='1';
     var base=v.getAttribute('data-att'),exts=['pdf','png','jpg','jpeg','webp'];
     function none(){v.innerHTML='<div class="ph h-48"><span>📄 Attestation bientôt disponible<br><span class="text-xs text-slate-500">Elle s\'affichera ici dès qu\'elle sera ajoutée.<br>Fichier attendu : <code>'+base+'.pdf</code> (ou .png / .jpg)</span></span></div>'}
     function show(ext){var u=base+'.'+ext;
@@ -1266,6 +1278,7 @@ interface g0/1
         :'<img src="'+u+'" alt="Attestation" class="w-full rounded-xl border border-blue-100"><p class="mt-3"><a class="text-blue-600 hover:underline" href="'+u+'" download>⬇ Télécharger</a></p>'}
     (function next(i){if(i>=exts.length)return none();
       fetch(base+'.'+exts[i],{method:'HEAD'}).then(function(r){if(r.ok)show(exts[i]);else next(i+1)}).catch(function(){next(i+1)})})(0);
+    });
   }
   function open(id){var o=document.getElementById(id);if(!o)return;o.classList.add('open');body.classList.add('modal-open');o.scrollTop=0;loadAtt(o);history.replaceState(null,'','#'+id)}
   function closeAll(){document.querySelectorAll('.overlay.open').forEach(function(o){o.classList.remove('open')});body.classList.remove('modal-open');history.replaceState(null,'',location.pathname)}
