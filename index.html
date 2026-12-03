@@ -463,6 +463,51 @@
 
   <section id="liste" class="grid md:grid-cols-2 gap-6 items-stretch">
 
+    <!-- VPN IPSEC -->
+    <article id="vpn" class="card pcard" data-cat="stage reseau secu">
+      <div>
+        <div class="flex justify-between items-center gap-2"><span class="chip">Stage 1 · SimpData Consulting</span><span class="text-xs text-slate-500">Juil. 2026</span></div>
+        <h2 class="mt-3 text-xl font-bold text-slate-900">VPN IPsec site à site entre un siège et une agence</h2>
+        <p class="mt-2 text-sm text-slate-600">Liaison chiffrée entre deux sites à travers un « Internet » simulé, réalisée sous Cisco Packet Tracer : 3 routeurs, 2 switchs, tunnel IPsec AES-256.</p>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><strong>Routage :</strong> adressage des liens WAN et routes par défaut vers le FAI.</li>
+          <li><strong>Sécurité :</strong> licence securityk9, tunnel IPsec en deux phases, ACL du trafic protégé.</li>
+          <li><strong>Preuves :</strong> ping avant et après le VPN, <code class="i">show crypto isakmp sa</code> et <code class="i">ipsec sa</code>.</li>
+        </ul>
+      </div>
+      <div class="mt-5">
+        <p class="text-xs text-slate-500"><strong class="text-blue-700">Blocs BTS :</strong> C1 Patrimoine · C5 Service IT</p>
+        <div class="mt-3 flex flex-wrap gap-2"><span class="chip">Cisco IOS</span><span class="chip">IPsec / IKE</span><span class="chip">AES-256</span><span class="chip">ACL</span><span class="chip">Packet Tracer</span></div>
+        <div class="mt-4 grid gap-2">
+          <button class="btn btn-primary w-full justify-center" data-open="m-vpn">→ Consulter la fiche technique</button>
+          <a data-dl download href="assets/docs/Procedure-VPN-IPsec-Siege-Agence.pdf" class="btn btn-ghost w-full justify-center">📄 Rapport complet (PDF)</a>
+          <a data-dl download href="assets/docs/Projet_VPN_IPsec_siege-agence.pkt" class="btn btn-ghost w-full justify-center">💾 Maquette Packet Tracer (.pkt)</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- VALDYS -->
+    <article id="valdys" class="card pcard" data-cat="stage systeme reseau">
+      <div>
+        <div class="flex justify-between items-center gap-2"><span class="chip">Stage 2 · CFA ITIS</span><span class="text-xs text-slate-500">Nov. 2026</span></div>
+        <h2 class="mt-3 text-xl font-bold text-slate-900">Infrastructure sécurisée Valdys (AD, DNS, DHCP, GPO, GLPI)</h2>
+        <p class="mt-2 text-sm text-slate-600">Construction en environnement virtuel de l'infrastructure d'une société d'infogérance fictive : 6 machines, 2 réseaux, domaine <code class="i">valdys.lan</code>.</p>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><strong>Routage et NAT :</strong> serveur Windows reliant deux réseaux à Internet.</li>
+          <li><strong>Haute disponibilité :</strong> second contrôleur de domaine, DNS secondaire, DHCP en basculement avec relais.</li>
+          <li><strong>Administration :</strong> script PowerShell de création de comptes, 5 GPO, GLPI avec LDAP.</li>
+        </ul>
+      </div>
+      <div class="mt-5">
+        <p class="text-xs text-slate-500"><strong class="text-blue-700">Blocs BTS :</strong> C1 Patrimoine · C2 Incidents · C5 Service IT</p>
+        <div class="mt-3 flex flex-wrap gap-2"><span class="chip">Windows Server 2022</span><span class="chip">AD DS</span><span class="chip">DHCP failover</span><span class="chip">GPO</span><span class="chip">GLPI</span></div>
+        <div class="mt-4 grid gap-2">
+          <button class="btn btn-primary w-full justify-center" data-open="m-valdys">→ Consulter la fiche technique</button>
+          <a data-dl download href="assets/docs/Projet-Valdys.pdf" class="btn btn-ghost w-full justify-center">📄 Rapport complet (PDF)</a>
+        </div>
+      </div>
+    </article>
+
     <!-- AD -->
     <article id="ad" class="card pcard" data-cat="systeme">
       <div>
@@ -549,51 +594,6 @@
         <div class="mt-4 grid gap-2">
           <button class="btn btn-primary w-full justify-center" data-open="m-cyber">→ Consulter la fiche technique</button>
           <a data-dl download href="assets/docs/Projet-Cyber.pdf" class="btn btn-ghost w-full justify-center">📄 Rapport complet (PDF)</a>
-        </div>
-      </div>
-    </article>
-
-    <!-- VPN IPSEC -->
-    <article id="vpn" class="card pcard" data-cat="stage reseau secu">
-      <div>
-        <div class="flex justify-between items-center gap-2"><span class="chip">Stage 1 · SimpData Consulting</span><span class="text-xs text-slate-500">Juil. 2026</span></div>
-        <h2 class="mt-3 text-xl font-bold text-slate-900">VPN IPsec site à site entre un siège et une agence</h2>
-        <p class="mt-2 text-sm text-slate-600">Liaison chiffrée entre deux sites à travers un « Internet » simulé, réalisée sous Cisco Packet Tracer : 3 routeurs, 2 switchs, tunnel IPsec AES-256.</p>
-        <ul class="mt-4 space-y-2 text-sm">
-          <li><strong>Routage :</strong> adressage des liens WAN et routes par défaut vers le FAI.</li>
-          <li><strong>Sécurité :</strong> licence securityk9, tunnel IPsec en deux phases, ACL du trafic protégé.</li>
-          <li><strong>Preuves :</strong> ping avant et après le VPN, <code class="i">show crypto isakmp sa</code> et <code class="i">ipsec sa</code>.</li>
-        </ul>
-      </div>
-      <div class="mt-5">
-        <p class="text-xs text-slate-500"><strong class="text-blue-700">Blocs BTS :</strong> C1 Patrimoine · C5 Service IT</p>
-        <div class="mt-3 flex flex-wrap gap-2"><span class="chip">Cisco IOS</span><span class="chip">IPsec / IKE</span><span class="chip">AES-256</span><span class="chip">ACL</span><span class="chip">Packet Tracer</span></div>
-        <div class="mt-4 grid gap-2">
-          <button class="btn btn-primary w-full justify-center" data-open="m-vpn">→ Consulter la fiche technique</button>
-          <a data-dl download href="assets/docs/Procedure-VPN-IPsec-Siege-Agence.pdf" class="btn btn-ghost w-full justify-center">📄 Rapport complet (PDF)</a>
-          <a data-dl download href="assets/docs/Projet_VPN_IPsec_siege-agence.pkt" class="btn btn-ghost w-full justify-center">💾 Maquette Packet Tracer (.pkt)</a>
-        </div>
-      </div>
-    </article>
-
-    <!-- VALDYS -->
-    <article id="valdys" class="card pcard" data-cat="stage systeme reseau">
-      <div>
-        <div class="flex justify-between items-center gap-2"><span class="chip">Stage 2 · CFA ITIS</span><span class="text-xs text-slate-500">Nov. 2026</span></div>
-        <h2 class="mt-3 text-xl font-bold text-slate-900">Infrastructure sécurisée Valdys (AD, DNS, DHCP, GPO, GLPI)</h2>
-        <p class="mt-2 text-sm text-slate-600">Construction en environnement virtuel de l'infrastructure d'une société d'infogérance fictive : 6 machines, 2 réseaux, domaine <code class="i">valdys.lan</code>.</p>
-        <ul class="mt-4 space-y-2 text-sm">
-          <li><strong>Routage et NAT :</strong> serveur Windows reliant deux réseaux à Internet.</li>
-          <li><strong>Haute disponibilité :</strong> second contrôleur de domaine, DNS secondaire, DHCP en basculement avec relais.</li>
-          <li><strong>Administration :</strong> script PowerShell de création de comptes, 5 GPO, GLPI avec LDAP.</li>
-        </ul>
-      </div>
-      <div class="mt-5">
-        <p class="text-xs text-slate-500"><strong class="text-blue-700">Blocs BTS :</strong> C1 Patrimoine · C2 Incidents · C5 Service IT</p>
-        <div class="mt-3 flex flex-wrap gap-2"><span class="chip">Windows Server 2022</span><span class="chip">AD DS</span><span class="chip">DHCP failover</span><span class="chip">GPO</span><span class="chip">GLPI</span></div>
-        <div class="mt-4 grid gap-2">
-          <button class="btn btn-primary w-full justify-center" data-open="m-valdys">→ Consulter la fiche technique</button>
-          <a data-dl download href="assets/docs/Projet-Valdys.pdf" class="btn btn-ghost w-full justify-center">📄 Rapport complet (PDF)</a>
         </div>
       </div>
     </article>
