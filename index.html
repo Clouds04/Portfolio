@@ -463,24 +463,92 @@
 
   <section id="liste" class="grid md:grid-cols-2 gap-6 items-stretch">
 
-    <!-- VALDYS -->
-    <article id="valdys" class="card pcard" data-cat="stage systeme reseau">
+    <!-- AD -->
+    <article id="ad" class="card pcard" data-cat="systeme">
       <div>
-        <div class="flex justify-between items-center gap-2"><span class="chip">Stage 2 · CFA ITIS</span><span class="text-xs text-slate-500">Nov. 2026</span></div>
-        <h2 class="mt-3 text-xl font-bold text-slate-900">Infrastructure sécurisée Valdys (AD, DNS, DHCP, GPO, GLPI)</h2>
-        <p class="mt-2 text-sm text-slate-600">Construction en environnement virtuel de l'infrastructure d'une société d'infogérance fictive : 6 machines, 2 réseaux, domaine <code class="i">valdys.lan</code>.</p>
+        <div class="flex justify-between items-center gap-2"><span class="chip">Formation · Windows Server</span><span class="text-xs text-slate-500">2025 – 2026</span></div>
+        <h2 class="mt-3 text-xl font-bold text-slate-900">Active Directory — Annuaire, DNS et DHCP</h2>
+        <p class="mt-2 text-sm text-slate-600">Domaine Active Directory pour centraliser l'authentification, la gestion des utilisateurs et l'attribution des adresses IP.</p>
         <ul class="mt-4 space-y-2 text-sm">
-          <li><strong>Routage et NAT :</strong> serveur Windows reliant deux réseaux à Internet.</li>
-          <li><strong>Haute disponibilité :</strong> second contrôleur de domaine, DNS secondaire, DHCP en basculement avec relais.</li>
-          <li><strong>Administration :</strong> script PowerShell de création de comptes, 5 GPO, GLPI avec LDAP.</li>
+          <li><strong>Annuaire :</strong> promotion en contrôleur de domaine, UO, groupes et comptes.</li>
+          <li><strong>Réseau :</strong> DNS et DHCP (étendues, réservations, options).</li>
+          <li><strong>Postes :</strong> stratégies de groupe et intégration de clients Windows 11.</li>
+        </ul>
+      </div>
+      <div class="mt-5">
+        <p class="text-xs text-slate-500"><strong class="text-blue-700">Blocs BTS :</strong> C1 Patrimoine · C5 Service IT</p>
+        <div class="mt-3 flex flex-wrap gap-2"><span class="chip">AD DS</span><span class="chip">DNS</span><span class="chip">DHCP</span><span class="chip">GPO</span></div>
+        <div class="mt-4 grid gap-2">
+          <button class="btn btn-primary w-full justify-center" data-open="m-ad">→ Consulter la fiche technique</button>
+          <a data-dl download href="assets/docs/Projet-AD.pdf" class="btn btn-ghost w-full justify-center">📄 Rapport complet (PDF)</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- GLPI -->
+    <article id="glpi" class="card pcard" data-cat="systeme">
+      <div>
+        <div class="flex justify-between items-center gap-2"><span class="chip">Formation · Debian · LAMP</span><span class="text-xs text-slate-500">2025 – 2026</span></div>
+        <h2 class="mt-3 text-xl font-bold text-slate-900">GLPI — Inventaire et gestion de tickets</h2>
+        <p class="mt-2 text-sm text-slate-600">Outil de gestion de parc et de support installé sur Debian pour suivre les équipements et traiter les demandes.</p>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><strong>Installation :</strong> Apache, PHP et MariaDB sur Debian.</li>
+          <li><strong>Inventaire :</strong> remontée automatique des machines par agent.</li>
+          <li><strong>Support :</strong> tickets, catégories et suivi des incidents.</li>
         </ul>
       </div>
       <div class="mt-5">
         <p class="text-xs text-slate-500"><strong class="text-blue-700">Blocs BTS :</strong> C1 Patrimoine · C2 Incidents · C5 Service IT</p>
-        <div class="mt-3 flex flex-wrap gap-2"><span class="chip">Windows Server 2022</span><span class="chip">AD DS</span><span class="chip">DHCP failover</span><span class="chip">GPO</span><span class="chip">GLPI</span></div>
+        <div class="mt-3 flex flex-wrap gap-2"><span class="chip">GLPI</span><span class="chip">Debian</span><span class="chip">MariaDB</span><span class="chip">ITIL</span></div>
         <div class="mt-4 grid gap-2">
-          <button class="btn btn-primary w-full justify-center" data-open="m-valdys">→ Consulter la fiche technique</button>
-          <a data-dl download href="assets/docs/Projet-Valdys.pdf" class="btn btn-ghost w-full justify-center">📄 Rapport complet (PDF)</a>
+          <button class="btn btn-primary w-full justify-center" data-open="m-glpi">→ Consulter la fiche technique</button>
+          <a data-dl download href="assets/docs/Projet-GLPI.pdf" class="btn btn-ghost w-full justify-center">📄 Rapport complet (PDF)</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CISCO -->
+    <article id="cisco" class="card pcard" data-cat="reseau">
+      <div>
+        <div class="flex justify-between items-center gap-2"><span class="chip">Formation · Réseau Cisco</span><span class="text-xs text-slate-500">2025 – 2026</span></div>
+        <h2 class="mt-3 text-xl font-bold text-slate-900">Architecture réseau segmentée (VLAN, VLSM)</h2>
+        <p class="mt-2 text-sm text-slate-600">Conception d'un réseau d'entreprise segmenté sous Cisco Packet Tracer : plan d'adressage, VLAN et documentation.</p>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><strong>Adressage :</strong> plan VLSM par service.</li>
+          <li><strong>Commutation :</strong> VLAN, ports access et trunk.</li>
+          <li><strong>Documentation :</strong> schéma, tableau d'adressage, tests.</li>
+        </ul>
+      </div>
+      <div class="mt-5">
+        <div>
+          <p class="text-xs text-slate-500"><strong class="text-blue-700">Blocs BTS :</strong> C1 Patrimoine · C4 Mode projet · C5 Service IT</p>
+          <div class="mt-3 flex flex-wrap gap-2"><span class="chip">Cisco IOS</span><span class="chip">VLAN</span><span class="chip">VLSM</span><span class="chip">Packet Tracer</span></div>
+        </div>
+        <div class="mt-4 grid gap-2">
+          <button class="btn btn-primary w-full justify-center" data-open="m-cisco">→ Consulter la fiche technique</button>
+          <a data-dl download href="assets/docs/Projet-Cisco.pdf" class="btn btn-ghost w-full justify-center">📄 Rapport complet (PDF)</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CYBER -->
+    <article id="cyber" class="card pcard" data-cat="secu systeme">
+      <div>
+        <div class="flex justify-between items-center gap-2"><span class="chip">Formation · Cybersécurité</span><span class="text-xs text-slate-500">2025 – 2026</span></div>
+        <h2 class="mt-3 text-xl font-bold text-slate-900">Sécurisation d'une infrastructure</h2>
+        <p class="mt-2 text-sm text-slate-600">Réduction de la surface d'attaque d'une infrastructure : filtrage, durcissement des systèmes et traçabilité.</p>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><strong>Filtrage :</strong> règles de pare-feu entre zones.</li>
+          <li><strong>Durcissement :</strong> services inutiles désactivés, comptes et mots de passe maîtrisés.</li>
+          <li><strong>Traçabilité :</strong> journalisation et vérification des événements.</li>
+        </ul>
+      </div>
+      <div class="mt-5">
+        <p class="text-xs text-slate-500"><strong class="text-blue-700">Blocs BTS :</strong> C1 Patrimoine · C5 Service IT</p>
+        <div class="mt-3 flex flex-wrap gap-2"><span class="chip">Pare-feu</span><span class="chip">Hardening</span><span class="chip">Logs</span></div>
+        <div class="mt-4 grid gap-2">
+          <button class="btn btn-primary w-full justify-center" data-open="m-cyber">→ Consulter la fiche technique</button>
+          <a data-dl download href="assets/docs/Projet-Cyber.pdf" class="btn btn-ghost w-full justify-center">📄 Rapport complet (PDF)</a>
         </div>
       </div>
     </article>
@@ -507,92 +575,25 @@
         </div>
       </div>
     </article>
-    <!-- AD -->
-    <article id="ad" class="card pcard" data-cat="systeme">
-      <div>
-        <div class="flex justify-between items-center gap-2"><span class="chip">Formation · Windows Server</span><span class="text-xs text-slate-500">2026</span></div>
-        <h2 class="mt-3 text-xl font-bold text-slate-900">Active Directory — Annuaire, DNS et DHCP</h2>
-        <p class="mt-2 text-sm text-slate-600">Domaine Active Directory pour centraliser l'authentification, la gestion des utilisateurs et l'attribution des adresses IP.</p>
-        <ul class="mt-4 space-y-2 text-sm">
-          <li><strong>Annuaire :</strong> promotion en contrôleur de domaine, UO, groupes et comptes.</li>
-          <li><strong>Réseau :</strong> DNS et DHCP (étendues, réservations, options).</li>
-          <li><strong>Postes :</strong> stratégies de groupe et intégration de clients Windows 11.</li>
-        </ul>
-      </div>
-      <div class="mt-5">
-        <p class="text-xs text-slate-500"><strong class="text-blue-700">Blocs BTS :</strong> C1 Patrimoine · C5 Service IT</p>
-        <div class="mt-3 flex flex-wrap gap-2"><span class="chip">AD DS</span><span class="chip">DNS</span><span class="chip">DHCP</span><span class="chip">GPO</span></div>
-        <div class="mt-4 grid gap-2">
-          <button class="btn btn-primary w-full justify-center" data-open="m-ad">→ Consulter la fiche technique</button>
-          <a data-dl download href="assets/docs/Projet-AD.pdf" class="btn btn-ghost w-full justify-center">📄 Rapport complet (PDF)</a>
-        </div>
-      </div>
-    </article>
 
-    <!-- GLPI -->
-    <article id="glpi" class="card pcard" data-cat="systeme">
+    <!-- VALDYS -->
+    <article id="valdys" class="card pcard" data-cat="stage systeme reseau">
       <div>
-        <div class="flex justify-between items-center gap-2"><span class="chip">Formation · Debian · LAMP</span><span class="text-xs text-slate-500">2026</span></div>
-        <h2 class="mt-3 text-xl font-bold text-slate-900">GLPI — Inventaire et gestion de tickets</h2>
-        <p class="mt-2 text-sm text-slate-600">Outil de gestion de parc et de support installé sur Debian pour suivre les équipements et traiter les demandes.</p>
+        <div class="flex justify-between items-center gap-2"><span class="chip">Stage 2 · CFA ITIS</span><span class="text-xs text-slate-500">Nov. 2026</span></div>
+        <h2 class="mt-3 text-xl font-bold text-slate-900">Infrastructure sécurisée Valdys (AD, DNS, DHCP, GPO, GLPI)</h2>
+        <p class="mt-2 text-sm text-slate-600">Construction en environnement virtuel de l'infrastructure d'une société d'infogérance fictive : 6 machines, 2 réseaux, domaine <code class="i">valdys.lan</code>.</p>
         <ul class="mt-4 space-y-2 text-sm">
-          <li><strong>Installation :</strong> Apache, PHP et MariaDB sur Debian.</li>
-          <li><strong>Inventaire :</strong> remontée automatique des machines par agent.</li>
-          <li><strong>Support :</strong> tickets, catégories et suivi des incidents.</li>
+          <li><strong>Routage et NAT :</strong> serveur Windows reliant deux réseaux à Internet.</li>
+          <li><strong>Haute disponibilité :</strong> second contrôleur de domaine, DNS secondaire, DHCP en basculement avec relais.</li>
+          <li><strong>Administration :</strong> script PowerShell de création de comptes, 5 GPO, GLPI avec LDAP.</li>
         </ul>
       </div>
       <div class="mt-5">
         <p class="text-xs text-slate-500"><strong class="text-blue-700">Blocs BTS :</strong> C1 Patrimoine · C2 Incidents · C5 Service IT</p>
-        <div class="mt-3 flex flex-wrap gap-2"><span class="chip">GLPI</span><span class="chip">Debian</span><span class="chip">MariaDB</span><span class="chip">ITIL</span></div>
+        <div class="mt-3 flex flex-wrap gap-2"><span class="chip">Windows Server 2022</span><span class="chip">AD DS</span><span class="chip">DHCP failover</span><span class="chip">GPO</span><span class="chip">GLPI</span></div>
         <div class="mt-4 grid gap-2">
-          <button class="btn btn-primary w-full justify-center" data-open="m-glpi">→ Consulter la fiche technique</button>
-          <a data-dl download href="assets/docs/Projet-GLPI.pdf" class="btn btn-ghost w-full justify-center">📄 Rapport complet (PDF)</a>
-        </div>
-      </div>
-    </article>
-
-    <!-- CYBER -->
-    <article id="cyber" class="card pcard" data-cat="secu systeme">
-      <div>
-        <div class="flex justify-between items-center gap-2"><span class="chip">Formation · Cybersécurité</span><span class="text-xs text-slate-500">2026</span></div>
-        <h2 class="mt-3 text-xl font-bold text-slate-900">Sécurisation d'une infrastructure</h2>
-        <p class="mt-2 text-sm text-slate-600">Réduction de la surface d'attaque d'une infrastructure : filtrage, durcissement des systèmes et traçabilité.</p>
-        <ul class="mt-4 space-y-2 text-sm">
-          <li><strong>Filtrage :</strong> règles de pare-feu entre zones.</li>
-          <li><strong>Durcissement :</strong> services inutiles désactivés, comptes et mots de passe maîtrisés.</li>
-          <li><strong>Traçabilité :</strong> journalisation et vérification des événements.</li>
-        </ul>
-      </div>
-      <div class="mt-5">
-        <p class="text-xs text-slate-500"><strong class="text-blue-700">Blocs BTS :</strong> C1 Patrimoine · C5 Service IT</p>
-        <div class="mt-3 flex flex-wrap gap-2"><span class="chip">Pare-feu</span><span class="chip">Hardening</span><span class="chip">Logs</span></div>
-        <div class="mt-4 grid gap-2">
-          <button class="btn btn-primary w-full justify-center" data-open="m-cyber">→ Consulter la fiche technique</button>
-          <a data-dl download href="assets/docs/Projet-Cyber.pdf" class="btn btn-ghost w-full justify-center">📄 Rapport complet (PDF)</a>
-        </div>
-      </div>
-    </article>
-
-    <!-- CISCO -->
-    <article id="cisco" class="card pcard md:col-span-2" data-cat="reseau">
-      <div>
-        <div class="flex justify-between items-center gap-2"><span class="chip">Formation · Réseau Cisco</span><span class="text-xs text-slate-500">2026</span></div>
-        <h2 class="mt-3 text-xl font-bold text-slate-900">Architecture réseau segmentée (VLAN, VLSM)</h2>
-        <p class="mt-2 text-sm text-slate-600">Conception d'un réseau d'entreprise segmenté sous Cisco Packet Tracer : plan d'adressage, VLAN et documentation.</p>
-        <ul class="mt-4 grid md:grid-cols-3 gap-2 text-sm">
-          <li><strong>Adressage :</strong> plan VLSM par service.</li>
-          <li><strong>Commutation :</strong> VLAN, ports access et trunk.</li>
-          <li><strong>Documentation :</strong> schéma, tableau d'adressage, tests.</li>
-        </ul>
-      </div>
-      <div class="mt-5 md:flex md:items-end md:justify-between gap-6">
-        <div>
-          <p class="text-xs text-slate-500"><strong class="text-blue-700">Blocs BTS :</strong> C1 Patrimoine · C4 Mode projet · C5 Service IT</p>
-          <div class="mt-3 flex flex-wrap gap-2"><span class="chip">Cisco IOS</span><span class="chip">VLAN</span><span class="chip">VLSM</span><span class="chip">Packet Tracer</span></div>
-        </div>
-        <div class="mt-4 md:mt-0 grid sm:grid-cols-2 gap-2 md:w-[30rem] shrink-0">
-          <button class="btn btn-primary justify-center" data-open="m-cisco">→ Fiche technique</button>
-          <a data-dl download href="assets/docs/Projet-Cisco.pdf" class="btn btn-ghost justify-center">📄 Rapport (PDF)</a>
+          <button class="btn btn-primary w-full justify-center" data-open="m-valdys">→ Consulter la fiche technique</button>
+          <a data-dl download href="assets/docs/Projet-Valdys.pdf" class="btn btn-ghost w-full justify-center">📄 Rapport complet (PDF)</a>
         </div>
       </div>
     </article>
