@@ -984,10 +984,16 @@
       </table>
     </div>
 
-    <h3>6. Limites et améliorations</h3>
-    <ul class="mt-3 space-y-1 text-sm list-disc pl-5">
-      <li>Le blocage du Microsoft Store par GPO ne fonctionne que sur Windows Entreprise ou Éducation, pas sur Windows 10 Pro.</li>
-      <li>Un utilisateur membre de deux groupes de service ne reçoit que le premier lecteur <code class="i">S:</code>.</li>
+    <h3>6. Difficultés rencontrées, limites et améliorations</h3>
+    <p class="text-sm font-semibold text-slate-700 mt-3">Difficultés rencontrées</p>
+    <ul class="mt-2 space-y-1 text-sm list-disc pl-5">
+      <li><strong>Blocage du Microsoft Store :</strong> la GPO n'est prise en compte que sur Windows Entreprise ou Éducation, le Store s'ouvre donc sur Windows 10 Pro.</li>
+      <li><strong>Lecteur <code class="i">S:</code> :</strong> un utilisateur membre de deux groupes de service ne reçoit que le premier lecteur.</li>
+      <li><strong>Debian sans DNS :</strong> sans <code class="i">/etc/resolv.conf</code> vers les contrôleurs, <code class="i">apt</code> ne trouve aucun dépôt et la jonction au domaine échoue.</li>
+      <li><strong>Installation de GLPI :</strong> l'erreur « Access denied » vient d'un mauvais mot de passe de la base <code class="i">db_glpi</code>.</li>
+    </ul>
+    <p class="text-sm font-semibold text-slate-700 mt-4">Limites et améliorations</p>
+    <ul class="mt-2 space-y-1 text-sm list-disc pl-5">
       <li>Les partages restent sur un seul serveur (piste : DFS ou serveur de fichiers dédié).</li>
       <li>Les mots de passe du rapport sont des mots de passe de laboratoire, à ne jamais réutiliser en production.</li>
     </ul>
@@ -1007,9 +1013,28 @@
     <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mt-2">VPN IPsec site à site : siège et agence</h2>
     <p class="italic text-slate-500">Projet réalisé sur maquette Cisco Packet Tracer · entreprise et sites fictifs</p>
     <div class="mt-3 flex flex-wrap gap-2"><span class="chip">Cisco IOS</span><span class="chip">IPsec / IKE</span><span class="chip">AES-256 · SHA</span><span class="chip">ACL</span><span class="chip">Routage statique</span></div>
-    <div class="callout"><strong>OBJECTIF :</strong> relier de façon sécurisée un siège et une agence qui ne communiquent que par Internet : un tunnel VPN IPsec chiffre les échanges entre les deux sites, et on le prouve avec les commandes de contrôle.</div>
 
-    <h3>1. Architecture et plan d'adressage</h3>
+    <h3>1. Contexte</h3>
+    <p>Pendant mon premier stage chez SimpData Consulting, j'ai travaillé sur le cas d'une entreprise fictive composée d'un siège et d'une agence. Les deux sites ne sont reliés que par Internet, où les échanges circulent en clair. Les salariés de l'agence doivent pourtant accéder au serveur interne du siège (SRV-INT) en toute confidentialité.</p>
+
+    <h3>2. Besoin et objectif</h3>
+    <div class="callout"><strong>OBJECTIF :</strong> relier de façon sécurisée le siège et l'agence : un tunnel VPN IPsec chiffre les échanges entre les deux sites, et on le prouve avec les commandes de contrôle.</div>
+    <ul class="mt-3 space-y-1 text-sm list-disc pl-5">
+      <li>Seul le trafic entre les deux réseaux privés est protégé.</li>
+      <li>Les échanges sont confidentiels (AES-256) et protégés contre toute modification (SHA).</li>
+      <li>La solution est testée avant et après le VPN, sur une maquette Cisco Packet Tracer.</li>
+    </ul>
+
+    <h3>3. Résumé de la démarche</h3>
+    <ol class="mt-3 space-y-1 text-sm list-decimal pl-5">
+      <li>Adresser les liens WAN et configurer les routes par défaut vers le FAI.</li>
+      <li>Constater que, sans VPN, le ping de l'agence vers le serveur du siège échoue.</li>
+      <li>Activer la licence <code class="i">securityk9</code> sur les deux routeurs de bordure.</li>
+      <li>Configurer le tunnel IPsec en deux phases, avec une ACL qui désigne le trafic protégé.</li>
+      <li>Valider : ping réussi, <code class="i">show crypto isakmp sa</code> et <code class="i">show crypto ipsec sa</code>.</li>
+    </ol>
+
+    <h3>4. Architecture et plan d'adressage</h3>
     <p>Trois routeurs : <strong>R-SIEGE</strong> et <strong>R-AGENCE</strong> (Cisco 1941) sont les extrémités du tunnel, <strong>R-FAI</strong> (Cisco 2911) simule Internet et ne connaît pas le VPN.</p>
     <div class="mt-4 overflow-x-auto rounded-xl border border-blue-100">
       <table class="tbl w-full text-sm min-w-[560px]">
@@ -1024,7 +1049,7 @@
     </div>
     <figure><img data-ph src="assets/img/vpn-1.webp" alt="Topologie du projet VPN"><figcaption>Schéma 1 — Topologie Packet Tracer : siège, « Internet » (FAI) et agence.</figcaption></figure>
 
-    <h3>2. Routage : relier les sites</h3>
+    <h3>5. Routage : relier les sites</h3>
     <p>Chaque routeur de bordure a une <strong>route par défaut</strong> vers le FAI. Le FAI n'a pas besoin de route : ses deux réseaux lui sont directement connectés. Sans VPN, le ping de l'agence vers le serveur du siège échoue, car le FAI ne route pas les adresses privées.</p>
     <pre class="code">R-SIEGE(config)# ip route 0.0.0.0 0.0.0.0 203.0.113.1
 R-AGENCE(config)# ip route 0.0.0.0 0.0.0.0 198.51.100.1</pre>
@@ -1034,7 +1059,7 @@ R-AGENCE(config)# ip route 0.0.0.0 0.0.0.0 198.51.100.1</pre>
     </div>
     <figure><img data-ph src="assets/img/vpn-4.png" alt="Ping échoué avant le VPN"><figcaption>Capture 4 — Avant le VPN : 100 % de perte entre l'agence et le siège.</figcaption></figure>
 
-    <h3>3. Licence securityk9</h3>
+    <h3>6. Licence securityk9</h3>
     <p>Les commandes de chiffrement sont verrouillées sur les routeurs 1941. On active le package <code class="i">securityk9</code>, on enregistre, puis on redémarre.</p>
     <pre class="code">R-SIEGE(config)# license boot module c1900 technology-package securityk9
 R-SIEGE# copy running-config startup-config
@@ -1042,7 +1067,7 @@ R-SIEGE# reload
 R-SIEGE# show version</pre>
     <figure><img data-ph src="assets/img/vpn-5.png" alt="show version securityk9"><figcaption>Capture 5 — <code>show version</code> : le package securityk9 est actif.</figcaption></figure>
 
-    <h3>4. Tunnel IPsec</h3>
+    <h3>7. Tunnel IPsec</h3>
     <p>Quatre questions à régler sur chaque routeur de bordure, avec les mêmes réponses des deux côtés (seuls le pair et le sens de l'ACL s'inversent) :</p>
     <div class="mt-4 overflow-x-auto rounded-xl border border-blue-100">
       <table class="tbl w-full text-sm min-w-[560px]">
@@ -1070,7 +1095,7 @@ interface g0/1
  crypto map CMAP-WAN</pre>
     <figure><img data-ph src="assets/img/vpn-6.png" alt="Configuration IPsec de R-SIEGE"><figcaption>Capture 6 — Configuration IPsec saisie sur R-SIEGE (R-AGENCE reçoit la même en miroir).</figcaption></figure>
 
-    <h3>5. Validation</h3>
+    <h3>8. Validation</h3>
     <p>Le ping de l'agence vers le serveur du siège, qui échouait, réussit maintenant. Le premier essai peut échouer : le tunnel se monte au premier paquet. <code class="i">show crypto isakmp sa</code> affiche l'état <code class="i">QM_IDLE</code> (phase 1 active) et <code class="i">show crypto ipsec sa</code> montre les compteurs <em>encaps</em> et <em>decaps</em> qui augmentent à chaque ping : le trafic est bien chiffré.</p>
     <figure><img data-ph src="assets/img/vpn-7.png" alt="Ping réussi à travers le VPN"><figcaption>Capture 7 — Ping à travers le tunnel : 4 réponses sur 4.</figcaption></figure>
     <div class="shots">
@@ -1078,8 +1103,23 @@ interface g0/1
       <figure><img data-ph src="assets/img/vpn-9.png" alt="show crypto ipsec sa"><figcaption>Capture 9 — Phase 2 : paquets chiffrés et déchiffrés.</figcaption></figure>
     </div>
 
-    <h3>Bilan et limites</h3>
-    <p>Les échanges entre le siège et l'agence sont confidentiels (AES-256) et protégés contre toute modification (SHA) ; le FAI ne voit passer que du trafic chiffré (protocole ESP). Limites : clé pré-partagée (des certificats seraient plus sûrs), un seul tunnel sans redondance, IKEv2 non disponible dans Packet Tracer.</p>
+    <h3>Bilan</h3>
+    <p>Les échanges entre le siège et l'agence sont confidentiels (AES-256) et protégés contre toute modification (SHA) ; le FAI ne voit passer que du trafic chiffré (protocole ESP).</p>
+
+    <h3>Difficultés rencontrées, limites et améliorations</h3>
+    <p class="text-sm font-semibold text-slate-700 mt-3">Difficultés rencontrées</p>
+    <ul class="mt-2 space-y-1 text-sm list-disc pl-5">
+      <li><strong>Commandes de chiffrement indisponibles :</strong> elles sont verrouillées sur les routeurs 1941. Il a fallu activer le package <code class="i">securityk9</code>, enregistrer la configuration puis redémarrer.</li>
+      <li><strong>Premier ping en échec :</strong> le tunnel ne se monte qu'au premier paquet intéressant. Il faut relancer le ping avant de conclure à une erreur.</li>
+      <li><strong>Configuration en miroir :</strong> les deux routeurs doivent avoir les mêmes paramètres (clé, chiffrement, transform-set), avec le pair et l'ACL inversés. Une seule différence empêche la phase 1 ou 2.</li>
+      <li><strong>Un FAI qui ne route pas le privé :</strong> sans VPN, le trafic vers les adresses privées est perdu. C'est ce que prouve le ping qui échoue au départ.</li>
+    </ul>
+    <p class="text-sm font-semibold text-slate-700 mt-4">Limites et améliorations</p>
+    <ul class="mt-2 space-y-1 text-sm list-disc pl-5">
+      <li>Clé pré-partagée : des certificats seraient plus sûrs.</li>
+      <li>Un seul tunnel, sans redondance.</li>
+      <li>IKEv2 n'est pas disponible dans Packet Tracer.</li>
+    </ul>
     <div class="mt-6 flex flex-wrap gap-3"><a data-dl download href="assets/docs/Procedure-VPN-IPsec-Siege-Agence.pdf" class="btn btn-primary">📄 Télécharger le rapport complet (PDF)</a><a data-dl download href="assets/docs/Projet_VPN_IPsec_siege-agence.pkt" class="btn btn-ghost">💾 Maquette Packet Tracer (.pkt)</a></div>
   </div>
  </div>
