@@ -987,15 +987,21 @@
     <h3>6. Difficultés rencontrées, limites et améliorations</h3>
     <p class="text-sm font-semibold text-slate-700 mt-3">Difficultés rencontrées</p>
     <ul class="mt-2 space-y-1 text-sm list-disc pl-5">
-      <li><strong>Blocage du Microsoft Store :</strong> la GPO n'est prise en compte que sur Windows Entreprise ou Éducation, le Store s'ouvre donc sur Windows 10 Pro.</li>
-      <li><strong>Lecteur <code class="i">S:</code> :</strong> un utilisateur membre de deux groupes de service ne reçoit que le premier lecteur.</li>
-      <li><strong>Debian sans DNS :</strong> sans <code class="i">/etc/resolv.conf</code> vers les contrôleurs, <code class="i">apt</code> ne trouve aucun dépôt et la jonction au domaine échoue.</li>
-      <li><strong>Installation de GLPI :</strong> l'erreur « Access denied » vient d'un mauvais mot de passe de la base <code class="i">db_glpi</code>.</li>
+      <li><strong>Beaucoup de machines à gérer seul :</strong> six machines virtuelles demandent de la RAM et du temps. J'ai installé les serveurs dans l'ordre (routeur, DC01, DC02, clients) et testé chaque étape avant de passer à la suivante.</li>
+      <li><strong>DHCP sur deux réseaux :</strong> les clients du LAN1 ne trouvaient pas le second serveur. J'ai compris qu'il fallait un agent de relais DHCP sur le routeur, puis le basculement vers DC02.</li>
+      <li><strong>Debian ne rejoignait pas le domaine :</strong> sans DNS pointant vers les contrôleurs, <code class="i">apt</code> et <code class="i">realm</code> ne trouvaient rien. Corrigé en renseignant <code class="i">/etc/resolv.conf</code>.</li>
+      <li><strong>Droits sur les partages :</strong> un utilisateur voyait trop ou pas assez de dossiers. J'ai appliqué le modèle AGDLP, retiré l'héritage NTFS, puis contrôlé avec l'onglet « Accès effectif ».</li>
+      <li><strong>GPO sans effet :</strong> certaines règles ne s'appliquaient pas. Il fallait <code class="i">gpupdate /force</code> et une reconnexion, et le blocage du Store ne marche pas sous Windows 10 Pro.</li>
+      <li><strong>Installation de GLPI :</strong> l'erreur « Access denied » venait d'un mot de passe de base de données mal saisi. Plusieurs paquets PHP à ajouter avant que l'installation passe.</li>
     </ul>
     <p class="text-sm font-semibold text-slate-700 mt-4">Limites et améliorations</p>
     <ul class="mt-2 space-y-1 text-sm list-disc pl-5">
+      <li>Projet en laboratoire, avec peu d'utilisateurs : il faudrait tester la montée en charge.</li>
+      <li>Un utilisateur membre de deux groupes de service ne reçoit que le premier lecteur <code class="i">S:</code>.</li>
       <li>Les partages restent sur un seul serveur (piste : DFS ou serveur de fichiers dédié).</li>
+      <li>Pas de sauvegarde automatisée ni de supervision : à ajouter avant une mise en production.</li>
       <li>Les mots de passe du rapport sont des mots de passe de laboratoire, à ne jamais réutiliser en production.</li>
+    </ul>
     </ul>
 
     <h3>Compétences mobilisées</h3>
@@ -1109,16 +1115,19 @@ interface g0/1
     <h3>Difficultés rencontrées, limites et améliorations</h3>
     <p class="text-sm font-semibold text-slate-700 mt-3">Difficultés rencontrées</p>
     <ul class="mt-2 space-y-1 text-sm list-disc pl-5">
-      <li><strong>Commandes de chiffrement indisponibles :</strong> elles sont verrouillées sur les routeurs 1941. Il a fallu activer le package <code class="i">securityk9</code>, enregistrer la configuration puis redémarrer.</li>
-      <li><strong>Premier ping en échec :</strong> le tunnel ne se monte qu'au premier paquet intéressant. Il faut relancer le ping avant de conclure à une erreur.</li>
-      <li><strong>Configuration en miroir :</strong> les deux routeurs doivent avoir les mêmes paramètres (clé, chiffrement, transform-set), avec le pair et l'ACL inversés. Une seule différence empêche la phase 1 ou 2.</li>
-      <li><strong>Un FAI qui ne route pas le privé :</strong> sans VPN, le trafic vers les adresses privées est perdu. C'est ce que prouve le ping qui échoue au départ.</li>
+      <li><strong>Commandes IPsec introuvables :</strong> au début, les commandes <code class="i">crypto</code> n'étaient pas reconnues. J'ai compris qu'il fallait activer la licence <code class="i">securityk9</code>, enregistrer, puis redémarrer le routeur.</li>
+      <li><strong>Ping qui échoue alors que le VPN est configuré :</strong> le premier ping reste sans réponse car le tunnel ne se monte qu'au premier paquet. J'ai appris à relancer le ping avant de chercher une erreur.</li>
+      <li><strong>Tunnel qui ne monte pas :</strong> une faute dans la clé, une adresse de pair ou l'ACL suffit à bloquer la phase 1 ou 2. J'ai comparé les deux configurations ligne à ligne avec <code class="i">show running-config</code> et utilisé les <code class="i">show crypto</code> pour savoir quelle phase échouait.</li>
+      <li><strong>ACL à l'envers :</strong> sur le routeur de l'agence, il faut inverser la source et la destination par rapport au siège. Je l'ai fait à l'identique la première fois.</li>
+      <li><strong>Prise en main de Packet Tracer :</strong> j'ai travaillé seul avec le cours et la documentation Cisco, en refaisant la maquette plusieurs fois pour être sûr de comprendre chaque commande.</li>
     </ul>
     <p class="text-sm font-semibold text-slate-700 mt-4">Limites et améliorations</p>
     <ul class="mt-2 space-y-1 text-sm list-disc pl-5">
-      <li>Clé pré-partagée : des certificats seraient plus sûrs.</li>
-      <li>Un seul tunnel, sans redondance.</li>
-      <li>IKEv2 n'est pas disponible dans Packet Tracer.</li>
+      <li>Le projet est une simulation : je n'ai pas testé de vrais équipements ni de vrai accès Internet.</li>
+      <li>La clé pré-partagée est simple à mettre en place mais peu pratique à gérer. À améliorer avec des certificats.</li>
+      <li>Un seul tunnel : si le lien tombe, l'agence est coupée. Une redondance avec un second lien serait utile.</li>
+      <li>Packet Tracer ne gère pas IKEv2, plus récent et plus robuste.</li>
+      <li>Piste : ajouter la supervision du tunnel et une sauvegarde des configurations des routeurs.</li>
     </ul>
     <div class="mt-6 flex flex-wrap gap-3"><a data-dl download href="assets/docs/Procedure-VPN-IPsec-Siege-Agence.pdf" class="btn btn-primary">📄 Télécharger le rapport complet (PDF)</a><a data-dl download href="assets/docs/Projet_VPN_IPsec_siege-agence.pkt" class="btn btn-ghost">💾 Maquette Packet Tracer (.pkt)</a></div>
   </div>
