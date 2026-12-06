@@ -503,7 +503,7 @@
         <div class="mt-3 flex flex-wrap gap-2"><span class="chip">Windows Server 2022</span><span class="chip">AD DS</span><span class="chip">DHCP failover</span><span class="chip">GPO</span><span class="chip">GLPI</span></div>
         <div class="mt-4 grid gap-2">
           <button class="btn btn-primary w-full justify-center" data-open="m-valdys">→ Consulter la fiche technique</button>
-          <a data-dl download href="assets/docs/Projet-Valdys.pdf?v=20261204" class="btn btn-ghost w-full justify-center">📄 Rapport complet (PDF)</a>
+          <a data-dl download href="assets/docs/Projet-Valdys.pdf?v=20261206" class="btn btn-ghost w-full justify-center">📄 Rapport complet (PDF)</a>
         </div>
       </div>
     </article>
@@ -953,6 +953,19 @@
     </div>
     <figure><img data-ph src="assets/img/valdys-1.png" alt="Schéma réseau Valdys"><figcaption>Schéma — Architecture du projet.</figcaption></figure>
 
+    <h4 class="mt-6 font-bold text-slate-900">Schéma réseau Cisco Packet Tracer</h4>
+    <p class="mt-2">Pour représenter l'architecture, j'ai aussi réalisé la maquette sous Cisco Packet Tracer : un routeur 2911 (VLD-RTR01) relié par un trunk à un switch 2960, en « routeur sur un bras ». Le <strong>VLAN 10</strong> représente LAN1 et le <strong>VLAN 20</strong> représente LAN2. Le routeur route entre les deux et relaie le DHCP ; les serveurs portent le DNS et le DHCP.</p>
+    <figure><img data-ph src="assets/img/valdys-cisco.jpg" alt="Schéma Packet Tracer de l'infrastructure Valdys"><figcaption>Schéma Packet Tracer : VLD-RTR01, switch, LAN1 (VLAN 10) et LAN2 (VLAN 20).</figcaption></figure>
+    <pre class="code">interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.254 255.255.255.0
+ ip helper-address 192.168.20.10
+interface GigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.254 255.255.255.0
+ ip helper-address 192.168.10.10</pre>
+    <p class="text-sm text-slate-500">Vérifications : <code class="i">show vlan brief</code>, <code class="i">show interfaces trunk</code>, <code class="i">show ip route</code>, ping de WIN10 vers 192.168.20.20. Packet Tracer ne simule ni Active Directory ni le basculement DHCP : le schéma montre l'architecture.</p>
+
     <h3>4. Ce que j'ai réalisé</h3>
     <ul class="mt-3 space-y-2 text-sm list-disc pl-5">
       <li><strong>Routeur :</strong> rôle Accès à distance, routage entre les deux LAN et NAT vers Internet.</li>
@@ -1008,7 +1021,7 @@
 
     <h3>Compétences mobilisées</h3>
     <p>Administration de Windows Server et de Debian, réseau (routage, NAT, DHCP, DNS), annuaire et droits d'accès (AGDLP, GPO), supervision et support (GLPI), tests et documentation. Blocs BTS : C1 Patrimoine · C2 Incidents · C5 Service IT.</p>
-    <div class="mt-6"><a data-dl download href="assets/docs/Projet-Valdys.pdf?v=20261204" class="btn btn-primary">📄 Télécharger le rapport complet (PDF, 17 pages)</a></div>
+    <div class="mt-6"><a data-dl download href="assets/docs/Projet-Valdys.pdf?v=20261206" class="btn btn-primary">📄 Télécharger le rapport complet (PDF, 18 pages)</a> <a data-dl download href="assets/docs/Projet_Stage_Valdys.pkt" class="btn btn-ghost">💾 Maquette Packet Tracer (.pkt)</a></div>
   </div>
  </div>
 </div>
