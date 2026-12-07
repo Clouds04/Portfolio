@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" font-family="Inter, Arial, sans-serif">
+  <defs><marker id="e" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker></defs>
+  <rect width="900" height="330" fill="#fff"/>
+  <text x="20" y="26" font-size="16" font-weight="700" fill="#1e3a8a">1. Comment un poste obtient son adresse IP (DORA)</text>
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="20" y="40" width="130" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd"/><text x="85" y="63" fill="#1e3a8a">💻 Poste</text>
+    <rect x="750" y="40" width="130" height="36" rx="8" fill="#eff6ff" stroke="#93c5fd"/><text x="815" y="63" fill="#1e3a8a">🗄️ Serveur DHCP</text>
+  </g>
+  <line x1="85" y1="80" x2="85" y2="200" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <line x1="815" y1="80" x2="815" y2="200" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <g font-size="13" fill="#334155">
+    <line x1="85" y1="95" x2="810" y2="95" stroke="#2563eb" stroke-width="2.5" marker-end="url(#e)"/><text x="450" y="89" text-anchor="middle"><tspan font-weight="700" fill="#1d4ed8">D</tspan>iscover : « Y a-t-il un serveur DHCP ? »</text>
+    <line x1="815" y1="127" x2="90" y2="127" stroke="#16a34a" stroke-width="2.5" marker-end="url(#e)"/><text x="450" y="121" text-anchor="middle"><tspan font-weight="700" fill="#166534">O</tspan>ffer : « Je te propose 192.168.20.50 »</text>
+    <line x1="85" y1="159" x2="810" y2="159" stroke="#2563eb" stroke-width="2.5" marker-end="url(#e)"/><text x="450" y="153" text-anchor="middle"><tspan font-weight="700" fill="#1d4ed8">R</tspan>equest : « Je prends cette adresse »</text>
+    <line x1="815" y1="191" x2="90" y2="191" stroke="#16a34a" stroke-width="2.5" marker-end="url(#e)"/><text x="450" y="185" text-anchor="middle"><tspan font-weight="700" fill="#166534">A</tspan>cknowledge : « C'est validé »</text>
+  </g>
+  <line x1="20" y1="214" x2="880" y2="214" stroke="#e2e8f0"/>
+  <text x="20" y="240" font-size="16" font-weight="700" fill="#1e3a8a">2. Deux solutions pour que ça marche malgré le routeur et les pannes</text>
+  <rect x="20" y="254" width="420" height="62" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="230" y="278" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Relais DHCP (ip helper-address)</text>
+  <text x="230" y="300" text-anchor="middle" font-size="13" fill="#334155">le routeur transmet la demande vers le DC</text>
+  <rect x="460" y="254" width="420" height="62" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+  <text x="670" y="278" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">Basculement DC01 ⇄ DC02</text>
+  <text x="670" y="300" text-anchor="middle" font-size="13" fill="#334155">si un serveur tombe, l'autre prend le relais</text>
+</svg>

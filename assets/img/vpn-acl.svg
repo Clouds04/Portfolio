@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" font-family="Inter, Arial, sans-serif">
+  <defs><marker id="d" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <rect width="900" height="330" fill="#fff"/>
+  <text x="20" y="28" font-size="16" font-weight="700" fill="#1e3a8a">Le masque inversé (wildcard) : 172.16.10.0  0.0.0.255</text>
+  <text x="20" y="66" font-size="13" fill="#64748b">Adresse</text>
+  <g font-size="22" font-weight="700" text-anchor="middle" fill="#0f172a">
+    <rect x="130" y="40" width="110" height="42" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/><text x="185" y="69">172</text>
+    <rect x="250" y="40" width="110" height="42" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/><text x="305" y="69">16</text>
+    <rect x="370" y="40" width="110" height="42" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/><text x="425" y="69">10</text>
+    <rect x="490" y="40" width="110" height="42" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/><text x="545" y="69">0</text>
+  </g>
+  <text x="20" y="122" font-size="13" fill="#64748b">Masque inversé</text>
+  <g font-size="22" font-weight="700" text-anchor="middle">
+    <rect x="130" y="96" width="110" height="42" rx="8" fill="#dcfce7" stroke="#86efac"/><text x="185" y="125" fill="#166534">0</text>
+    <rect x="250" y="96" width="110" height="42" rx="8" fill="#dcfce7" stroke="#86efac"/><text x="305" y="125" fill="#166534">0</text>
+    <rect x="370" y="96" width="110" height="42" rx="8" fill="#dcfce7" stroke="#86efac"/><text x="425" y="125" fill="#166534">0</text>
+    <rect x="490" y="96" width="110" height="42" rx="8" fill="#fef3c7" stroke="#fcd34d"/><text x="545" y="125" fill="#92400e">255</text>
+  </g>
+  <g font-size="13" text-anchor="middle">
+    <text x="305" y="162" fill="#166534" font-weight="700">0 = doit être identique</text>
+    <text x="545" y="162" fill="#92400e" font-weight="700">255 = peu importe</text>
+  </g>
+  <rect x="625" y="52" width="255" height="96" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="752" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Résultat</text>
+  <text x="752" y="110" text-anchor="middle" font-size="14" fill="#334155">toutes les machines</text>
+  <text x="752" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">172.16.10.x</text>
+  <line x1="20" y1="185" x2="880" y2="185" stroke="#e2e8f0"/>
+  <text x="20" y="212" font-size="16" font-weight="700" fill="#1e3a8a">À quoi sert l'ACL ici ? Elle trie le trafic.</text>
+  <rect x="20" y="226" width="400" height="86" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="220" y="254" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Trafic siège ↔ agence (correspond à l'ACL)</text>
+  <text x="220" y="282" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">→ chiffré dans le tunnel 🔒</text>
+  <rect x="480" y="226" width="400" height="86" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="680" y="254" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">Tout autre trafic (ex. navigation web)</text>
+  <text x="680" y="282" text-anchor="middle" font-size="15" font-weight="700" fill="#64748b">→ envoyé normalement, sans tunnel</text>
+</svg>

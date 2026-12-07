@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" font-family="Inter, Arial, sans-serif">
+  <defs><marker id="f" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker></defs>
+  <rect width="900" height="250" fill="#fff"/>
+  <g text-anchor="middle">
+    <rect x="15" y="50" width="190" height="90" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <text x="110" y="82" font-size="26">👤</text><text x="110" y="108" font-size="15" font-weight="700" fill="#1e3a8a">Compte</text><text x="110" y="127" font-size="13" fill="#334155" font-family="Consolas, monospace">mgarnier</text>
+    <rect x="245" y="50" width="190" height="90" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <text x="340" y="82" font-size="26">👥</text><text x="340" y="108" font-size="15" font-weight="700" fill="#1e3a8a">Groupe global</text><text x="340" y="127" font-size="13" fill="#334155" font-family="Consolas, monospace">gg_dsi</text>
+    <rect x="475" y="50" width="190" height="90" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <text x="570" y="82" font-size="26">🔑</text><text x="570" y="108" font-size="15" font-weight="700" fill="#1e3a8a">Groupe de droits</text><text x="570" y="127" font-size="12" fill="#334155" font-family="Consolas, monospace">gdl_services_dsi_rw</text>
+    <rect x="705" y="50" width="180" height="90" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+    <text x="795" y="82" font-size="26">📁</text><text x="795" y="108" font-size="15" font-weight="700" fill="#166534">Dossier</text><text x="795" y="127" font-size="13" fill="#14532d" font-family="Consolas, monospace">\Services\DSI</text>
+  </g>
+  <g stroke="#2563eb" stroke-width="3" marker-end="url(#f)">
+    <line x1="207" y1="95" x2="241" y2="95"/><line x1="437" y1="95" x2="471" y2="95"/><line x1="667" y1="95" x2="701" y2="95"/>
+  </g>
+  <g font-size="12" fill="#64748b" text-anchor="middle">
+    <text x="224" y="82">membre de</text><text x="454" y="82">membre de</text><text x="684" y="82">donne accès</text>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#334155">
+    <text x="110" y="168">Une personne</text><text x="340" y="168">Les gens du service</text><text x="570" y="168">Le droit (lecture/écriture)</text><text x="795" y="168">La ressource</text>
+  </g>
+  <rect x="15" y="190" width="870" height="46" rx="12" fill="#fefce8" stroke="#fde047"/>
+  <text x="450" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">Nouvel arrivant ? On l'ajoute au groupe du service : il récupère tous les accès, sans toucher aux dossiers.</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" font-family="Inter, Arial, sans-serif">
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <rect width="900" height="340" fill="#ffffff"/>
+  <rect x="20" y="40" width="200" height="170" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="120" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">SIÈGE</text>
+  <rect x="40" y="86" width="160" height="34" rx="8" fill="#fff" stroke="#bfdbfe"/><text x="120" y="108" text-anchor="middle" font-size="14" fill="#334155">💻 PC-DIR</text>
+  <rect x="40" y="128" width="160" height="34" rx="8" fill="#fff" stroke="#bfdbfe"/><text x="120" y="150" text-anchor="middle" font-size="14" fill="#334155">🗄️ SRV-INT</text>
+  <text x="120" y="190" text-anchor="middle" font-size="13" fill="#64748b">réseau privé 172.16.x.x</text>
+  <rect x="680" y="40" width="200" height="170" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="780" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">AGENCE</text>
+  <rect x="700" y="107" width="160" height="34" rx="8" fill="#fff" stroke="#bfdbfe"/><text x="780" y="129" text-anchor="middle" font-size="14" fill="#334155">💻 PC-AGENCE</text>
+  <text x="780" y="190" text-anchor="middle" font-size="13" fill="#64748b">réseau privé 172.16.30.x</text>
+  <ellipse cx="450" cy="125" rx="150" ry="85" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="450" y="58" text-anchor="middle" font-size="15" font-weight="700" fill="#475569">☁️ Internet (R-FAI)</text>
+  <text x="450" y="200" text-anchor="middle" font-size="12" fill="#64748b">visible par tout le monde</text>
+  <line x1="220" y1="125" x2="262" y2="125" stroke="#475569" stroke-width="2.5"/>
+  <line x1="638" y1="125" x2="680" y2="125" stroke="#475569" stroke-width="2.5"/>
+  <rect x="300" y="108" width="300" height="34" rx="17" fill="#2563eb"/>
+  <text x="450" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">🔒 Tunnel chiffré (AES-256)</text>
+  <circle cx="280" cy="125" r="30" fill="#1d4ed8"/><text x="280" y="131" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">R</text>
+  <circle cx="620" cy="125" r="30" fill="#1d4ed8"/><text x="620" y="131" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">R</text>
+  <text x="280" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">R-SIEGE</text>
+  <text x="620" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">R-AGENCE</text>
+  <rect x="40" y="240" width="390" height="76" rx="14" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+  <text x="235" y="268" text-anchor="middle" font-size="16" font-weight="700" fill="#991b1b">✉️ Sans VPN : une carte postale</text>
+  <text x="235" y="294" text-anchor="middle" font-size="14" fill="#7f1d1d">tout le monde peut la lire en route</text>
+  <rect x="470" y="240" width="390" height="76" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+  <text x="665" y="268" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">🔒 Avec VPN : une enveloppe scellée</text>
+  <text x="665" y="294" text-anchor="middle" font-size="14" fill="#14532d">seul l'autre routeur sait l'ouvrir</text>
+</svg>

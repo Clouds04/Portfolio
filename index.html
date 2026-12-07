@@ -778,6 +778,7 @@
         </tbody>
       </table>
     </div>
+    <figure><img src="assets/img/valdys-analogie.svg" alt="Architecture simplifiée de Valdys"><figcaption>Schéma — l'infrastructure Valdys en un coup d'œil.</figcaption></figure>
     <h4 class="mt-5 font-bold text-slate-900">Savoir lire une adresse IP</h4>
     <ul class="mt-2 space-y-1 text-sm list-disc pl-5">
       <li><code class="i">192.168.10.0/24</code> : le réseau 192.168.10.x. Les trois premiers nombres nomment le réseau, le dernier numérote les machines (de .1 à .254).</li>
@@ -874,6 +875,8 @@ interface GigabitEthernet0/0.20
       <figure><img data-ph src="assets/img/valdys-6.png" alt="Poste Debian dans le domaine"><figcaption>Poste Debian joint au domaine.</figcaption></figure>
     </div>
 
+    <figure><img src="assets/img/valdys-dhcp.svg" alt="DHCP, relais et basculement"><figcaption>Schéma — obtention d'une IP, relais DHCP et basculement.</figcaption></figure>
+    <figure><img src="assets/img/valdys-agdlp.svg" alt="Principe AGDLP"><figcaption>Schéma — de l'utilisateur au dossier : compte, groupe, droit, ressource.</figcaption></figure>
     <h4 class="mt-6 font-bold text-slate-900">À quoi sert chaque réalisation, et comment je la vérifie</h4>
     <div class="mt-3 overflow-x-auto rounded-xl border border-blue-100">
       <table class="tbl w-full text-sm min-w-[560px]">
@@ -982,9 +985,7 @@ interface GigabitEthernet0/0.20
       <div class="card"><p class="font-bold text-slate-900">✅ Le résultat</p><p class="mt-1 text-slate-600">Les deux sites fonctionnent comme un seul réseau, et le fournisseur d'accès ne voit que des données illisibles.</p></div>
     </div>
     <p class="mt-4"><strong>Une image :</strong> imagine deux bâtiments qui s'envoient des lettres par la Poste. Sans VPN, ce sont des <em>cartes postales</em> que le facteur peut lire. Avec le VPN, chaque bâtiment met sa lettre dans une <em>enveloppe scellée</em> avec un code que seul l'autre bâtiment connaît.</p>
-    <pre class="code">Siège ─► [R-SIEGE] ══ tunnel chiffré ══► [R-AGENCE] ─► Agence
-              │     (traverse Internet)     │
-      chiffre à l'envoi            déchiffre à l'arrivée</pre>
+    <figure><img src="assets/img/vpn-tunnel.svg" alt="Principe du tunnel VPN"><figcaption>Schéma — le tunnel chiffré entre le siège et l'agence à travers Internet.</figcaption></figure>
     <h4 class="mt-5 font-bold text-slate-900">Savoir lire une adresse IP</h4>
     <ul class="mt-2 space-y-1 text-sm list-disc pl-5">
       <li><code class="i">172.16.10.0/24</code> : le réseau 172.16.10.x. Le « /24 » dit que les trois premiers nombres sont le nom du réseau et le dernier sert à numéroter les machines (de .1 à .254).</li>
@@ -1028,6 +1029,7 @@ interface GigabitEthernet0/0.20
       <li>Valider : ping réussi, <code class="i">show crypto isakmp sa</code> et <code class="i">show crypto ipsec sa</code>.</li>
     </ol>
 
+    <figure><img src="assets/img/vpn-phases.svg" alt="Les deux phases du VPN"><figcaption>Schéma — les deux phases et les commandes qui leur correspondent.</figcaption></figure>
     <h4 class="mt-5 font-bold text-slate-900">Pourquoi chaque étape ?</h4>
     <div class="mt-3 overflow-x-auto rounded-xl border border-blue-100">
       <table class="tbl w-full text-sm min-w-[560px]">
@@ -1124,6 +1126,8 @@ crypto map CMAP-WAN 10 ipsec-isakmp
  match address VPN-TRAFIC
 interface g0/1
  crypto map CMAP-WAN</pre>
+    <figure><img src="assets/img/vpn-cryptomap.svg" alt="Crypto map"><figcaption>Schéma — la crypto map rassemble avec qui, comment et quel trafic.</figcaption></figure>
+    <figure><img src="assets/img/vpn-acl.svg" alt="ACL et masque inversé"><figcaption>Schéma — l'ACL trie le trafic : seul celui qui correspond entre dans le tunnel.</figcaption></figure>
     <h4 class="mt-6 font-bold text-slate-900">Ce que fait chaque ligne</h4>
     <div class="mt-3 overflow-x-auto rounded-xl border border-blue-100">
       <table class="tbl w-full text-sm min-w-[560px]">
