@@ -763,6 +763,59 @@
       <li>Des postes Windows et Debian intégrés au domaine.</li>
     </ul>
 
+    <h3>Comprendre le projet en 2 minutes</h3>
+    <p class="mt-2">Imagine une entreprise installée dans <strong>deux bâtiments</strong>. Il faut que tout le monde puisse travailler, accéder à Internet et à ses dossiers, et que ça continue de marcher même si un serveur tombe en panne.</p>
+    <div class="mt-3 overflow-x-auto rounded-xl border border-blue-100">
+      <table class="tbl w-full text-sm min-w-[560px]">
+        <thead><tr><th class="w-[26%]">Dans l'entreprise</th><th class="w-[26%]">En informatique</th><th>Rôle</th></tr></thead>
+        <tbody>
+          <tr><td>La porte entre les deux bâtiments et la rue</td><td><strong>Routeur</strong> (VLD-RTR01)</td><td>Relie les deux réseaux entre eux et à Internet.</td></tr>
+          <tr><td>L'annuaire téléphonique</td><td><strong>DNS</strong></td><td>Retrouve l'adresse d'une machine à partir de son nom.</td></tr>
+          <tr><td>Le distributeur de numéros de bureau</td><td><strong>DHCP</strong></td><td>Donne automatiquement une adresse à chaque ordinateur.</td></tr>
+          <tr><td>La liste du personnel avec les badges</td><td><strong>Active Directory</strong></td><td>Sait qui est qui et ce que chacun a le droit de faire.</td></tr>
+          <tr><td>Le remplaçant en cas d'absence</td><td><strong>Second contrôleur de domaine</strong></td><td>Prend le relais si le premier serveur tombe.</td></tr>
+          <tr><td>Les armoires de classeurs par service</td><td><strong>Dossiers partagés</strong></td><td>Chaque service accède à ses fichiers, pas à ceux des autres.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4 class="mt-5 font-bold text-slate-900">Savoir lire une adresse IP</h4>
+    <ul class="mt-2 space-y-1 text-sm list-disc pl-5">
+      <li><code class="i">192.168.10.0/24</code> : le réseau 192.168.10.x. Les trois premiers nombres nomment le réseau, le dernier numérote les machines (de .1 à .254).</li>
+      <li><code class="i">192.168.10.254</code> : l'adresse du routeur dans ce réseau. Les machines l'utilisent comme <em>passerelle</em> : leur porte de sortie.</li>
+      <li>Deux machines peuvent se parler directement si elles sont dans le même réseau ; pour changer de réseau, elles passent par le routeur.</li>
+    </ul>
+
+    <h3>Vocabulaire à connaître</h3>
+    <p class="text-sm text-slate-600">Les termes techniques de ce projet, expliqués simplement.</p>
+    <div class="mt-3 overflow-x-auto rounded-xl border border-blue-100">
+      <table class="tbl w-full text-sm min-w-[560px]">
+        <thead><tr><th class="w-[24%]">Terme</th><th>En clair</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Machine virtuelle (VM)</strong></td><td>Un « ordinateur dans l'ordinateur » : un logiciel (VMware) simule une machine complète. On peut en faire tourner plusieurs sur un seul PC.</td></tr>
+          <tr><td><strong>Routeur</strong></td><td>L'équipement qui relie des réseaux différents et dirige les paquets de l'un à l'autre. Ici, un serveur Windows joue ce rôle.</td></tr>
+          <tr><td><strong>LAN / réseau local</strong></td><td>Le réseau d'un site. Ici LAN1 (192.168.10.0/24) et LAN2 (192.168.20.0/24).</td></tr>
+          <tr><td><strong>NAT</strong></td><td>« Traduction d'adresses » : les adresses privées ne vont pas sur Internet, donc le routeur remplace l'adresse de la machine par la sienne à la sortie, et fait l'inverse au retour.</td></tr>
+          <tr><td><strong>/24 (masque)</strong></td><td>Indique la taille du réseau : <code class="i">192.168.10.0/24</code> veut dire que les adresses 192.168.10.1 à 192.168.10.254 sont dans le même réseau.</td></tr>
+          <tr><td><strong>DHCP</strong></td><td>Le service qui donne automatiquement une adresse IP (et la passerelle, le DNS) à chaque machine qui se connecte.</td></tr>
+          <tr><td><strong>Étendue DHCP</strong></td><td>La plage d'adresses que le serveur DHCP a le droit de distribuer (par exemple de .100 à .200).</td></tr>
+          <tr><td><strong>Réservation DHCP</strong></td><td>On associe une adresse fixe à une machine précise (grâce à son adresse MAC) : elle reçoit toujours la même.</td></tr>
+          <tr><td><strong>Relais DHCP</strong></td><td>Une machine qui demande une adresse « crie » sur son réseau (broadcast), et ce cri ne traverse pas un routeur. Le relais transmet la demande au serveur situé dans l'autre réseau.</td></tr>
+          <tr><td><strong>Basculement DHCP</strong></td><td>Deux serveurs DHCP partagent la même étendue. Si l'un tombe en panne, l'autre continue de distribuer les adresses.</td></tr>
+          <tr><td><strong>DNS</strong></td><td>L'annuaire d'Internet et du réseau : il traduit un nom (<code class="i">vld-dc01.valdys.lan</code>) en adresse IP.</td></tr>
+          <tr><td><strong>Zone directe / inverse</strong></td><td>Directe : nom → adresse IP. Inverse : adresse IP → nom. Il y a une zone inverse par réseau.</td></tr>
+          <tr><td><strong>Active Directory (AD)</strong></td><td>L'annuaire de l'entreprise : la liste centrale des utilisateurs, groupes et ordinateurs, avec une authentification unique.</td></tr>
+          <tr><td><strong>Contrôleur de domaine</strong></td><td>Le serveur qui héberge l'annuaire et vérifie les identifiants. Un second contrôleur sert de secours et copie le premier (réplication).</td></tr>
+          <tr><td><strong>Domaine / forêt</strong></td><td>Le domaine (<code class="i">valdys.lan</code>) regroupe les machines et comptes gérés ensemble. La forêt est la structure de plus haut niveau.</td></tr>
+          <tr><td><strong>UO (unité d'organisation)</strong></td><td>Un « dossier » de l'annuaire pour ranger les comptes par service (DSI, RH, VENTES…).</td></tr>
+          <tr><td><strong>AGDLP</strong></td><td>Méthode pour gérer les droits : les <em>comptes</em> vont dans des groupes <em>globaux</em> (par service), ceux-ci dans des groupes de <em>domaine local</em>, qui reçoivent les <em>permissions</em> sur les dossiers. On gère par groupe, pas par personne.</td></tr>
+          <tr><td><strong>Partage / NTFS</strong></td><td>Le partage décide qui peut entrer dans le dossier par le réseau ; les droits NTFS décident ce que chacun peut y faire (lire, modifier). C'est la règle la plus stricte qui s'applique.</td></tr>
+          <tr><td><strong>ICMP / ping</strong></td><td>Le protocole du « ping », un petit message pour tester si une machine répond. Le pare-feu Windows le bloque par défaut.</td></tr>
+          <tr><td><strong>VLAN / trunk</strong></td><td>Un VLAN est un réseau virtuel : on sépare des machines en groupes sur le même switch. Un trunk est un lien qui transporte plusieurs VLAN à la fois.</td></tr>
+          <tr><td><strong>realmd / sssd</strong></td><td>Les outils Linux qui permettent à un poste Debian de rejoindre un domaine Active Directory et d'accepter ses comptes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <h3>3. Architecture</h3>
     <p>Domaine <code class="i">valdys.lan</code>, deux réseaux <code class="i">192.168.10.0/24</code> (LAN1) et <code class="i">192.168.20.0/24</code> (LAN2). Le routeur est l'unique sortie vers Internet.</p>
     <div class="mt-4 overflow-x-auto rounded-xl border border-blue-100">
@@ -790,6 +843,20 @@ interface GigabitEthernet0/0.20
  encapsulation dot1Q 20
  ip address 192.168.20.254 255.255.255.0
  ip helper-address 192.168.10.10</pre>
+    <div class="mt-3 overflow-x-auto rounded-xl border border-blue-100">
+      <table class="tbl w-full text-sm min-w-[560px]">
+        <thead><tr><th class="w-[40%]">Ligne</th><th>Ce qu'elle fait</th></tr></thead>
+        <tbody>
+          <tr><td><code class="i">interface GigabitEthernet0/0.10</code></td><td>Crée une « sous-interface » : une carte réseau virtuelle numérotée 10, dédiée au VLAN 10 (LAN1). Une seule carte physique sert ainsi plusieurs réseaux : c'est le « routeur sur un bras ».</td></tr>
+          <tr><td><code class="i">encapsulation dot1Q 10</code></td><td>Indique que cette sous-interface traite les paquets « étiquetés » VLAN 10 (norme 802.1Q, ou « dot1Q »).</td></tr>
+          <tr><td><code class="i">ip address 192.168.10.254 255.255.255.0</code></td><td>Donne l'adresse IP du routeur dans LAN1 : .254, qui sert de <strong>passerelle</strong> aux machines (la porte de sortie du réseau). <code class="i">255.255.255.0</code> est le masque (/24).</td></tr>
+          <tr><td><code class="i">ip helper-address 192.168.20.10</code></td><td>Active le <strong>relais DHCP</strong> : les demandes d'adresse reçues dans LAN1 sont transmises au serveur DHCP situé dans LAN2 (VLD-DC02).</td></tr>
+          <tr><td colspan="2" class="!bg-blue-50 !text-blue-700 font-semibold">Les trois lignes suivantes font la même chose pour le VLAN 20 (LAN2)</td></tr>
+          <tr><td><code class="i">interface GigabitEthernet0/0.20</code> · <code class="i">encapsulation dot1Q 20</code> · <code class="i">ip address 192.168.20.254 …</code></td><td>Sous-interface du VLAN 20, passerelle .254 de LAN2.</td></tr>
+          <tr><td><code class="i">ip helper-address 192.168.10.10</code></td><td>Relais DHCP inverse : les demandes de LAN2 vont au serveur DHCP de LAN1 (VLD-DC01).</td></tr>
+        </tbody>
+      </table>
+    </div>
     <p class="text-sm text-slate-500">Vérifications : <code class="i">show vlan brief</code>, <code class="i">show interfaces trunk</code>, <code class="i">show ip route</code>, ping de WIN10 vers 192.168.20.20. Packet Tracer ne simule ni Active Directory ni le basculement DHCP : le schéma montre l'architecture.</p>
 
     <h3>4. Ce que j'ai réalisé</h3>
@@ -805,6 +872,48 @@ interface GigabitEthernet0/0.20
       <figure><img data-ph src="assets/img/valdys-4.png" alt="Basculement DHCP"><figcaption>Relation de basculement DHCP.</figcaption></figure>
       <figure><img data-ph src="assets/img/valdys-5.png" alt="Unités d'organisation Active Directory"><figcaption>Unités d'organisation.</figcaption></figure>
       <figure><img data-ph src="assets/img/valdys-6.png" alt="Poste Debian dans le domaine"><figcaption>Poste Debian joint au domaine.</figcaption></figure>
+    </div>
+
+    <h4 class="mt-6 font-bold text-slate-900">À quoi sert chaque réalisation, et comment je la vérifie</h4>
+    <div class="mt-3 overflow-x-auto rounded-xl border border-blue-100">
+      <table class="tbl w-full text-sm min-w-[560px]">
+        <thead><tr><th class="w-[24%]">Réalisation</th><th>À quoi ça sert, en simple</th><th class="w-[30%]">Comment je vérifie</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Routeur + NAT</strong></td><td>Les deux réseaux peuvent se parler, et les machines peuvent aller sur Internet avec une seule adresse publique.</td><td><code class="i">ping 8.8.8.8</code> depuis le routeur et depuis un client.</td></tr>
+          <tr><td><strong>DNS</strong></td><td>On utilise des noms (<code class="i">vld-dc01</code>) au lieu de retenir des adresses. Indispensable aussi pour Active Directory.</td><td><code class="i">nslookup</code> depuis un poste.</td></tr>
+          <tr><td><strong>DHCP + relais</strong></td><td>Chaque ordinateur reçoit seul son adresse. Le relais permet de servir un réseau depuis un serveur placé dans l'autre.</td><td><code class="i">ipconfig /all</code> sur un client : adresse, passerelle et DNS reçus.</td></tr>
+          <tr><td><strong>Basculement DHCP</strong></td><td>Si un serveur DHCP tombe, l'autre distribue toujours les adresses : personne ne perd son réseau.</td><td>Arrêt de VLD-DC01, puis <code class="i">ipconfig /renew</code> : une adresse est obtenue.</td></tr>
+          <tr><td><strong>Active Directory</strong></td><td>Un seul endroit pour gérer les comptes et les droits de tous les utilisateurs, au lieu d'un compte par machine.</td><td>Ouverture de session avec un compte du domaine.</td></tr>
+          <tr><td><strong>Second contrôleur</strong></td><td>L'annuaire existe en double : si le premier serveur tombe, les connexions continuent.</td><td><code class="i">repadmin /replsummary</code> et <code class="i">dcdiag /q</code> : aucune erreur.</td></tr>
+          <tr><td><strong>Partages (AGDLP)</strong></td><td>Chaque service accède à ses dossiers. Les droits se donnent à un groupe, pas à chaque personne : c'est plus simple à gérer.</td><td>Un utilisateur RH ouvre le dossier RH (autorisé), pas celui de la DSI (refusé).</td></tr>
+          <tr><td><strong>Postes Windows 10 et Debian</strong></td><td>Les ordinateurs des employés rejoignent le domaine : les comptes de l'entreprise fonctionnent partout.</td><td>Session ouverte avec <code class="i">mgarnier</code> sur les deux ; <code class="i">id mgarnier</code> sous Debian.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 class="mt-6 font-bold text-slate-900">Les commandes utilisées, expliquées</h4>
+    <div class="mt-3 overflow-x-auto rounded-xl border border-blue-100">
+      <table class="tbl w-full text-sm min-w-[560px]">
+        <thead><tr><th class="w-[36%]">Commande</th><th>Ce qu'elle fait</th></tr></thead>
+        <tbody>
+          <tr><td colspan="2" class="!bg-blue-50 !text-blue-700 font-semibold">Sous Windows (invite de commandes)</td></tr>
+          <tr><td><code class="i">ping 8.8.8.8</code></td><td>Teste l'accès à Internet : 8.8.8.8 est un serveur de Google. Si on reçoit des réponses (0 % de perte), la sortie Internet fonctionne.</td></tr>
+          <tr><td><code class="i">ipconfig /all</code></td><td>Affiche toute la configuration réseau du poste : adresse IP, masque, passerelle, serveurs DNS, suffixe de domaine.</td></tr>
+          <tr><td><code class="i">ipconfig /renew</code></td><td>Demande une nouvelle adresse au serveur DHCP. Sert à tester le DHCP (par exemple après l'arrêt d'un serveur).</td></tr>
+          <tr><td><code class="i">ipconfig /registerdns</code></td><td>Force la machine à s'enregistrer dans le DNS (nom et adresse).</td></tr>
+          <tr><td><code class="i">nslookup</code></td><td>Interroge le DNS : « quelle est l'adresse de ce nom ? » Montre aussi quel serveur DNS répond.</td></tr>
+          <tr><td><code class="i">repadmin /replsummary</code></td><td>Résumé de la <strong>réplication</strong> entre les deux contrôleurs de domaine : indique s'ils se copient bien l'annuaire.</td></tr>
+          <tr><td><code class="i">dcdiag /q</code></td><td>Lance un diagnostic de santé du contrôleur de domaine. L'option <code class="i">/q</code> n'affiche que les erreurs : pas de message = tout va bien.</td></tr>
+          <tr><td colspan="2" class="!bg-blue-50 !text-blue-700 font-semibold">Sous Debian (terminal Linux)</td></tr>
+          <tr><td><code class="i">ip a</code></td><td>Affiche les cartes réseau et leurs adresses IP (équivalent d'ipconfig).</td></tr>
+          <tr><td><code class="i">/etc/resolv.conf</code></td><td>Le fichier où Linux note ses serveurs DNS. S'il est faux, le poste ne trouve ni les noms ni les dépôts de logiciels.</td></tr>
+          <tr><td><code class="i">realm discover valdys.lan</code></td><td>Cherche le domaine Active Directory sur le réseau et indique s'il peut être rejoint.</td></tr>
+          <tr><td><code class="i">realm join valdys.lan</code></td><td>Fait rejoindre le domaine au poste Debian, avec un compte administrateur.</td></tr>
+          <tr><td><code class="i">realm permit --all</code></td><td>Autorise tous les comptes du domaine à ouvrir une session sur ce poste.</td></tr>
+          <tr><td><code class="i">id mgarnier</code></td><td>Affiche l'identité d'un compte et ses groupes. Si le compte du domaine est reconnu, la jonction a réussi.</td></tr>
+          <tr><td><code class="i">su - mgarnier</code></td><td>Ouvre une session au nom de ce compte (et crée son dossier personnel à la première fois).</td></tr>
+        </tbody>
+      </table>
     </div>
 
     <h3>5. Tests réalisés</h3>
@@ -866,6 +975,50 @@ interface GigabitEthernet0/0.20
       <li>La solution est testée avant et après le VPN, sur une maquette Cisco Packet Tracer.</li>
     </ul>
 
+    <h3>Comprendre le projet en 2 minutes</h3>
+    <div class="grid sm:grid-cols-3 gap-3 mt-3 text-sm">
+      <div class="card"><p class="font-bold text-slate-900">🧩 Le problème</p><p class="mt-1 text-slate-600">Le siège et l'agence sont loin l'un de l'autre. Pour échanger, leurs données passent par Internet, où elles peuvent être lues par n'importe qui sur le trajet.</p></div>
+      <div class="card"><p class="font-bold text-slate-900">🔐 La solution</p><p class="mt-1 text-slate-600">On crée un « tunnel » sécurisé entre les deux routeurs : ils chiffrent tout ce qui part et déchiffrent tout ce qui arrive. C'est un VPN.</p></div>
+      <div class="card"><p class="font-bold text-slate-900">✅ Le résultat</p><p class="mt-1 text-slate-600">Les deux sites fonctionnent comme un seul réseau, et le fournisseur d'accès ne voit que des données illisibles.</p></div>
+    </div>
+    <p class="mt-4"><strong>Une image :</strong> imagine deux bâtiments qui s'envoient des lettres par la Poste. Sans VPN, ce sont des <em>cartes postales</em> que le facteur peut lire. Avec le VPN, chaque bâtiment met sa lettre dans une <em>enveloppe scellée</em> avec un code que seul l'autre bâtiment connaît.</p>
+    <pre class="code">Siège ─► [R-SIEGE] ══ tunnel chiffré ══► [R-AGENCE] ─► Agence
+              │     (traverse Internet)     │
+      chiffre à l'envoi            déchiffre à l'arrivée</pre>
+    <h4 class="mt-5 font-bold text-slate-900">Savoir lire une adresse IP</h4>
+    <ul class="mt-2 space-y-1 text-sm list-disc pl-5">
+      <li><code class="i">172.16.10.0/24</code> : le réseau 172.16.10.x. Le « /24 » dit que les trois premiers nombres sont le nom du réseau et le dernier sert à numéroter les machines (de .1 à .254).</li>
+      <li><code class="i">203.0.113.0/30</code> : un tout petit réseau de 2 machines utilisables (.1 et .2). On l'utilise pour relier deux routeurs entre eux, ici R-SIEGE et R-FAI.</li>
+      <li><strong>Privée ou publique ?</strong> Les adresses en 172.16.x.x (comme 192.168.x.x) sont <em>privées</em> : elles restent dans l'entreprise. Celles de type 203.0.113.x et 198.51.100.x représentent ici des adresses <em>publiques</em>, celles d'Internet.</li>
+    </ul>
+
+    <h3>Vocabulaire à connaître</h3>
+    <p class="text-sm text-slate-600">Les termes techniques de ce projet, expliqués simplement.</p>
+    <div class="mt-3 overflow-x-auto rounded-xl border border-blue-100">
+      <table class="tbl w-full text-sm min-w-[560px]">
+        <thead><tr><th class="w-[24%]">Terme</th><th>En clair</th></tr></thead>
+        <tbody>
+          <tr><td><strong>VPN</strong></td><td>« Réseau privé virtuel » : un tunnel chiffré à travers Internet. Comme une enveloppe scellée dans le courrier : le facteur voit passer l'enveloppe, pas la lettre.</td></tr>
+          <tr><td><strong>Site à site</strong></td><td>Le VPN relie deux réseaux entiers (le siège et l'agence), et pas un seul utilisateur.</td></tr>
+          <tr><td><strong>IPsec</strong></td><td>L'ensemble de règles et de protocoles qui chiffrent les paquets IP. C'est la « technique » du tunnel.</td></tr>
+          <tr><td><strong>FAI</strong></td><td>Fournisseur d'accès à Internet. Ici, le routeur R-FAI simule Internet.</td></tr>
+          <tr><td><strong>Adresse privée / publique</strong></td><td>Une adresse privée (172.16.x.x) ne sert qu'à l'intérieur d'une entreprise et n'est pas transmise sur Internet. Une adresse publique (203.0.113.x) circule sur Internet.</td></tr>
+          <tr><td><strong>LAN / WAN</strong></td><td>LAN : le réseau local d'un site. WAN : le réseau « étendu » vers l'extérieur (Internet).</td></tr>
+          <tr><td><strong>Route par défaut</strong></td><td>La règle « pour toute destination que je ne connais pas, envoie le paquet à ce routeur ». Ici, vers le FAI.</td></tr>
+          <tr><td><strong>ACL</strong></td><td>« Liste de contrôle d'accès » : une liste de règles <em>autoriser</em> / <em>refuser</em> qui s'appliquent au trafic réseau. On s'en sert souvent comme filtre (un pare-feu simple). <strong>Ici, elle ne bloque rien : elle désigne le trafic à mettre dans le tunnel.</strong></td></tr>
+          <tr><td><strong>Masque inversé (wildcard)</strong></td><td>L'inverse du masque de sous-réseau. Un 0 veut dire « ce nombre doit être identique », un 255 veut dire « peu importe ». Ainsi <code class="i">172.16.10.0 0.0.0.255</code> désigne tout le réseau 172.16.10.x.</td></tr>
+          <tr><td><strong>securityk9</strong></td><td>La licence Cisco qui débloque les fonctions de sécurité (chiffrement, VPN) sur le routeur. Sans elle, les commandes <code class="i">crypto</code> sont refusées, comme une option payante non activée.</td></tr>
+          <tr><td><strong>ISAKMP / IKE (phase 1)</strong></td><td>La négociation du début : les deux routeurs s'identifient et se mettent d'accord sur une façon sûre de discuter.</td></tr>
+          <tr><td><strong>Clé pré-partagée</strong></td><td>Un mot de passe connu des deux routeurs pour s'identifier. Il doit être identique des deux côtés.</td></tr>
+          <tr><td><strong>AES-256</strong></td><td>Un algorithme de chiffrement très robuste (clé de 256 bits). Il rend les données illisibles : c'est la <em>confidentialité</em>.</td></tr>
+          <tr><td><strong>SHA (HMAC)</strong></td><td>Une « empreinte » de chaque paquet. Si quelqu'un modifie le paquet en route, l'empreinte ne correspond plus : c'est l'<em>intégrité</em>.</td></tr>
+          <tr><td><strong>ESP (phase 2)</strong></td><td>Le protocole qui met chaque paquet dans une « enveloppe » chiffrée pour le transporter dans le tunnel.</td></tr>
+          <tr><td><strong>Transform-set</strong></td><td>Le « jeu de méthodes » de la phase 2 : quel chiffrement et quel contrôle d'intégrité utiliser pour les données.</td></tr>
+          <tr><td><strong>Crypto map</strong></td><td>La « fiche de montage » du VPN : avec qui monter le tunnel, comment protéger les données, et quel trafic protéger. Elle se branche sur une interface.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <h3>3. Résumé de la démarche</h3>
     <ol class="mt-3 space-y-1 text-sm list-decimal pl-5">
       <li>Adresser les liens WAN et configurer les routes par défaut vers le FAI.</li>
@@ -874,6 +1027,20 @@ interface GigabitEthernet0/0.20
       <li>Configurer le tunnel IPsec en deux phases, avec une ACL qui désigne le trafic protégé.</li>
       <li>Valider : ping réussi, <code class="i">show crypto isakmp sa</code> et <code class="i">show crypto ipsec sa</code>.</li>
     </ol>
+
+    <h4 class="mt-5 font-bold text-slate-900">Pourquoi chaque étape ?</h4>
+    <div class="mt-3 overflow-x-auto rounded-xl border border-blue-100">
+      <table class="tbl w-full text-sm min-w-[560px]">
+        <thead><tr><th class="w-[30%]">Étape</th><th>À quoi elle sert, en simple</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Adresser et router</strong></td><td>Chaque équipement doit avoir une adresse, et les routeurs doivent savoir où envoyer les paquets. C'est la base : sans elle, rien ne communique.</td></tr>
+          <tr><td><strong>2. Tester sans VPN</strong></td><td>On vérifie que ça <em>échoue</em> : c'est le « avant ». Ainsi, quand ça marchera, on pourra montrer que c'est grâce au VPN.</td></tr>
+          <tr><td><strong>3. Activer securityk9</strong></td><td>Les routeurs Cisco « verrouillent » le chiffrement. Il faut activer la licence de sécurité, puis redémarrer, pour pouvoir configurer le VPN.</td></tr>
+          <tr><td><strong>4. Configurer le tunnel</strong></td><td>On explique aux deux routeurs : qui est l'autre, quel mot de passe partager, quelle méthode de chiffrement utiliser, et quels échanges protéger.</td></tr>
+          <tr><td><strong>5. Valider</strong></td><td>On prouve que ça marche : le ping réussit, et les commandes <code class="i">show</code> montrent un tunnel actif où les paquets sont chiffrés.</td></tr>
+        </tbody>
+      </table>
+    </div>
 
     <h3>4. Architecture et plan d'adressage</h3>
     <p>Trois routeurs : <strong>R-SIEGE</strong> et <strong>R-AGENCE</strong> (Cisco 1941) sont les extrémités du tunnel, <strong>R-FAI</strong> (Cisco 2911) simule Internet et ne connaît pas le VPN.</p>
@@ -894,6 +1061,17 @@ interface GigabitEthernet0/0.20
     <p>Chaque routeur de bordure a une <strong>route par défaut</strong> vers le FAI. Le FAI n'a pas besoin de route : ses deux réseaux lui sont directement connectés. Sans VPN, le ping de l'agence vers le serveur du siège échoue, car le FAI ne route pas les adresses privées.</p>
     <pre class="code">R-SIEGE(config)# ip route 0.0.0.0 0.0.0.0 203.0.113.1
 R-AGENCE(config)# ip route 0.0.0.0 0.0.0.0 198.51.100.1</pre>
+    <div class="mt-3 overflow-x-auto rounded-xl border border-blue-100">
+      <table class="tbl w-full text-sm min-w-[560px]">
+        <thead><tr><th class="w-[38%]">Partie de la ligne</th><th>Ce qu'elle fait</th></tr></thead>
+        <tbody>
+          <tr><td><code class="i">ip route</code></td><td>Ajoute une règle de routage (un « panneau indicateur » pour les paquets).</td></tr>
+          <tr><td><code class="i">0.0.0.0 0.0.0.0</code></td><td>Signifie « n'importe quelle destination » : c'est la route par défaut.</td></tr>
+          <tr><td><code class="i">203.0.113.1</code></td><td>L'adresse du « prochain routeur » à qui envoyer ces paquets : ici R-FAI, la sortie vers Internet.</td></tr>
+          <tr><td><code class="i">(config)#</code></td><td>Le routeur est en mode de configuration : on modifie ses réglages.</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="shots">
       <figure><img data-ph src="assets/img/vpn-2.png" alt="Interfaces de R-FAI"><figcaption>Capture 2 — R-FAI : trois interfaces <em>up/up</em>.</figcaption></figure>
       <figure><img data-ph src="assets/img/vpn-3.png" alt="Ping R-SIEGE vers R-AGENCE"><figcaption>Capture 3 — R-SIEGE joint l'adresse publique de l'agence.</figcaption></figure>
@@ -906,6 +1084,18 @@ R-AGENCE(config)# ip route 0.0.0.0 0.0.0.0 198.51.100.1</pre>
 R-SIEGE# copy running-config startup-config
 R-SIEGE# reload
 R-SIEGE# show version</pre>
+    <div class="mt-3 overflow-x-auto rounded-xl border border-blue-100">
+      <table class="tbl w-full text-sm min-w-[560px]">
+        <thead><tr><th class="w-[38%]">Commande</th><th>Ce qu'elle fait</th></tr></thead>
+        <tbody>
+          <tr><td><code class="i">license boot module c1900 technology-package securityk9</code></td><td>« Au prochain démarrage, active le pack sécurité (securityk9) sur ce routeur de la série 1900. » Ce pack débloque le chiffrement et le VPN.</td></tr>
+          <tr><td><code class="i">copy running-config startup-config</code></td><td><strong>Enregistre</strong> la configuration. Sans cela, le redémarrage efface tout ce qu'on vient de taper.</td></tr>
+          <tr><td><code class="i">reload</code></td><td><strong>Redémarre</strong> le routeur. Nécessaire pour que la licence soit prise en compte.</td></tr>
+          <tr><td><code class="i">show version</code></td><td>Affiche les informations du routeur. On y vérifie que le pack securityk9 est bien actif.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-2 text-sm text-slate-500">Astuce : si une commande <code class="i">crypto</code> répond « Invalid input », c'est que la licence securityk9 n'est pas encore activée.</p>
     <figure><img data-ph src="assets/img/vpn-5.png" alt="show version securityk9"><figcaption>Capture 5 — <code>show version</code> : le package securityk9 est actif.</figcaption></figure>
 
     <h3>7. Tunnel IPsec</h3>
@@ -934,10 +1124,47 @@ crypto map CMAP-WAN 10 ipsec-isakmp
  match address VPN-TRAFIC
 interface g0/1
  crypto map CMAP-WAN</pre>
+    <h4 class="mt-6 font-bold text-slate-900">Ce que fait chaque ligne</h4>
+    <div class="mt-3 overflow-x-auto rounded-xl border border-blue-100">
+      <table class="tbl w-full text-sm min-w-[560px]">
+        <thead><tr><th class="w-[40%]">Ligne</th><th>Ce qu'elle fait</th></tr></thead>
+        <tbody>
+          <tr><td colspan="2" class="!bg-blue-50 !text-blue-700 font-semibold">Phase 1 : s'identifier et créer un canal sûr</td></tr>
+          <tr><td><code class="i">crypto isakmp policy 10</code></td><td>Crée une « politique » de négociation, numérotée 10 : un jeu de règles pour la phase 1.</td></tr>
+          <tr><td><code class="i">encryption aes 256</code></td><td>Le chiffrement utilisé pour ce canal est l'AES avec une clé de 256 bits.</td></tr>
+          <tr><td><code class="i">authentication pre-share</code></td><td>Les routeurs s'identifient avec un mot de passe partagé (clé pré-partagée).</td></tr>
+          <tr><td><code class="i">crypto isakmp key CleLab-2026 address 198.51.100.2</code></td><td>Définit le mot de passe (<code class="i">CleLab-2026</code>) à utiliser avec le routeur d'adresse 198.51.100.2, l'autre bout du tunnel.</td></tr>
+          <tr><td colspan="2" class="!bg-blue-50 !text-blue-700 font-semibold">L'ACL : quel trafic chiffrer ?</td></tr>
+          <tr><td><code class="i">ip access-list extended VPN-TRAFIC</code></td><td>Crée une ACL « étendue » (qui regarde la source <em>et</em> la destination) appelée VPN-TRAFIC.</td></tr>
+          <tr><td><code class="i">permit ip 172.16.10.0 0.0.0.255 172.16.30.0 0.0.0.255</code></td><td>« Autorise tout le trafic IP qui va du réseau 172.16.10.x (siège) vers le réseau 172.16.30.x (agence). » Ce trafic sera mis dans le tunnel. L'ACL de l'autre routeur est le miroir (siège et agence inversés).</td></tr>
+          <tr><td colspan="2" class="!bg-blue-50 !text-blue-700 font-semibold">Phase 2 : protéger les données</td></tr>
+          <tr><td><code class="i">crypto ipsec transform-set TS-VPN esp-aes 256 esp-sha-hmac</code></td><td>Crée le jeu de méthodes TS-VPN : <strong>ESP</strong> met chaque paquet dans une enveloppe, <strong>AES-256</strong> la chiffre, <strong>SHA-HMAC</strong> vérifie qu'elle n'a pas été modifiée.</td></tr>
+          <tr><td colspan="2" class="!bg-blue-50 !text-blue-700 font-semibold">La crypto map : on assemble tout</td></tr>
+          <tr><td><code class="i">crypto map CMAP-WAN 10 ipsec-isakmp</code></td><td>Crée la « fiche de montage » CMAP-WAN. Le mot <code class="i">ipsec-isakmp</code> indique que la clé est négociée automatiquement par la phase 1.</td></tr>
+          <tr><td><code class="i">set peer 198.51.100.2</code></td><td>Avec <strong>qui</strong> monter le tunnel : l'adresse de l'autre routeur.</td></tr>
+          <tr><td><code class="i">set transform-set TS-VPN</code></td><td><strong>Comment</strong> protéger les données : avec le jeu de méthodes TS-VPN.</td></tr>
+          <tr><td><code class="i">match address VPN-TRAFIC</code></td><td><strong>Quel trafic</strong> protéger : celui désigné par l'ACL VPN-TRAFIC.</td></tr>
+          <tr><td><code class="i">interface g0/1</code></td><td>Choisit l'interface à configurer : la carte réseau qui va vers Internet (côté WAN).</td></tr>
+          <tr><td><code class="i">crypto map CMAP-WAN</code></td><td>Applique la crypto map à cette interface. C'est cette ligne qui active le VPN : sans elle, rien n'est chiffré.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-2 text-sm text-slate-500">Les deux routeurs reçoivent la même configuration « en miroir » : même clé, mêmes méthodes, mais l'adresse du pair et le sens de l'ACL sont inversés.</p>
     <figure><img data-ph src="assets/img/vpn-6.png" alt="Configuration IPsec de R-SIEGE"><figcaption>Capture 6 — Configuration IPsec saisie sur R-SIEGE (R-AGENCE reçoit la même en miroir).</figcaption></figure>
 
     <h3>8. Validation</h3>
     <p>Le ping de l'agence vers le serveur du siège, qui échouait, réussit maintenant. Le premier essai peut échouer : le tunnel se monte au premier paquet. <code class="i">show crypto isakmp sa</code> affiche l'état <code class="i">QM_IDLE</code> (phase 1 active) et <code class="i">show crypto ipsec sa</code> montre les compteurs <em>encaps</em> et <em>decaps</em> qui augmentent à chaque ping : le trafic est bien chiffré.</p>
+    <div class="mt-3 overflow-x-auto rounded-xl border border-blue-100">
+      <table class="tbl w-full text-sm min-w-[560px]">
+        <thead><tr><th class="w-[34%]">Commande</th><th>Ce qu'elle montre</th></tr></thead>
+        <tbody>
+          <tr><td><code class="i">ping</code> (vers le serveur du siège)</td><td>Envoie un petit message pour tester si la machine répond. Avant le VPN : 100 % de perte. Après : les réponses reviennent.</td></tr>
+          <tr><td><code class="i">show crypto isakmp sa</code></td><td>Affiche l'état de la <strong>phase 1</strong>. <code class="i">QM_IDLE</code> veut dire « les deux routeurs se sont identifiés, le canal est établi ».</td></tr>
+          <tr><td><code class="i">show crypto ipsec sa</code></td><td>Affiche l'état de la <strong>phase 2</strong>. Les compteurs <em>encaps</em> (paquets chiffrés envoyés) et <em>decaps</em> (paquets déchiffrés reçus) augmentent à chaque ping : preuve que le trafic passe par le tunnel.</td></tr>
+          <tr><td><code class="i">show ip interface brief</code></td><td>Liste les interfaces et leur état. <code class="i">up/up</code> = branchée et fonctionnelle. Utile pour dépanner.</td></tr>
+        </tbody>
+      </table>
+    </div>
     <figure><img data-ph src="assets/img/vpn-7.png" alt="Ping réussi à travers le VPN"><figcaption>Capture 7 — Ping à travers le tunnel : 4 réponses sur 4.</figcaption></figure>
     <div class="shots">
       <figure><img data-ph src="assets/img/vpn-8.png" alt="show crypto isakmp sa"><figcaption>Capture 8 — Phase 1 : <code>QM_IDLE</code>.</figcaption></figure>
