@@ -59,9 +59,9 @@ header#hdr.scrolled { box-shadow: 0 6px 24px rgba(30, 64, 175, .12); }
 
 /* Cartes projets / missions */
 .pcard{display:flex;flex-direction:column;justify-content:space-between}
-  .pcard ul.k{list-style:none;padding:0}
-  .pcard ul.k li{position:relative;padding-left:1.25rem}
-  .pcard ul.k li::before{content:"→";position:absolute;left:0;color:#2563eb}
+  ul.k{list-style:none;padding:0}
+  ul.k li{position:relative;padding-left:1.25rem}
+  ul.k li::before{content:"→";position:absolute;left:0;color:#2563eb}
 .lvl{display:inline-flex;gap:3px;vertical-align:middle}
   .lvl i{width:.5rem;height:.5rem;border-radius:9999px;background:#dbeafe}
   .lvl i.on{background:#2563eb}

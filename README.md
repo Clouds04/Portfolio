@@ -8,7 +8,7 @@ Portfolio professionnel d'un étudiant en BTS Services Informatiques aux Organis
 
 | Page | Contenu |
 |---|---|
-| `index.html` | Page unique à défilement : présentation, stages, compétences, E5, E6, projets, veille, certifications |
+| `index.html` | Page unique à défilement : présentation, stages, compétences, E5, projets, veille, certifications |
 
 ## Technologies
 
@@ -25,7 +25,7 @@ git clone https://github.com/Clouds04/Portfolio.git
 ## Structure
 
 ```
-├── index.html, e5.html, e6.html, projets.html, veille.html, certifications.html
+├── index.html, e5.html, projets.html, veille.html, certifications.html
 └── assets/
     ├── site.css       styles communs
     ├── site.js        en-tête, pied de page et animations communs

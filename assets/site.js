@@ -15,7 +15,6 @@ const NAV = [
   ['stages', 'Stages', ['stages', 'entreprises']],
   ['competences', 'Compétences', ['competences']],
   ['e5', 'E5', ['e5']],
-  ['e6', 'E6', ['e6']],
   ['projets', 'Projets', ['projets']],
   ['veille', 'Veille', ['veille']],
   ['certifications', 'Certifications', ['certifications']],

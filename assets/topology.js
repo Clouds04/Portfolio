@@ -42,7 +42,7 @@
     const slots = [1, 2, 3].map(i => `<path d="M${cx - w + 5} ${cy - h + i * 15 + 3} L${cx - 5} ${cy - h + i * 15 + d - 2}" stroke="#0f172a" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>`).join('');
     return `<g class="topo-node" style="--d:1.8s">${box(cx, cy, w, h, DARK)}${slots}
       <circle cx="${cx - 9}" cy="${cy - h + 11}" r="2.2" class="topo-led"/>
-      ${label(cx, cy + 36, 'Serveur AD · GLPI')}</g>`;
+      ${label(cx, cy + 36, 'Serveur AD · DNS · DHCP')}</g>`;
   };
 
   const pc = (cx, cy, delay) => `<g class="topo-node" style="--d:${delay}s">${box(cx, cy, 26, 5, SLATE)}
